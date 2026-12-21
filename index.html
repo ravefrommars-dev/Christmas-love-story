@@ -126,19 +126,26 @@
   @media(max-width:360px){.quiz-stage{padding:17px 14px 20px}.quiz-gift{min-height:160px}.quiz-gift .quiz-package-wrap{scale:.92}.quiz-package{margin-top:29px}}
   @media(max-height:510px){.quiz-stage{padding-top:14px;gap:7px}.quiz-package{width:88px;height:69px;margin:23px 0 2px}.quiz-stage h2{font-size:1.45rem}}
 
+#welcome{height:100vh;height:100dvh;min-height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;background:#102443}
+#welcome:after{display:none}#welcome:before{content:'';position:absolute;inset:-40px;background:center/cover url(assets/cover5.webp);filter:blur(28px) brightness(.62);z-index:-1}
+#first-gift{position:relative;aspect-ratio:941/1672;width:min(100%,56.28vh);width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))*0.5628));flex:none;box-shadow:0 0 40px #08152d66}
+#first-gift img{display:block;width:100%;height:auto}
+#open-gift{position:absolute;inset:89.9% 18.8% 3.1%;padding:0;border:none;border-radius:999px;background:transparent;touch-action:manipulation;animation:halo 3s ease-in-out infinite}
+#open-gift:active{background:#ffffff30}#flurry{position:absolute;inset:23% 0 25%;clip-path:ellipse(50% 54% at 50% 53%);pointer-events:none}
+#flurry i{position:absolute;top:-3%;background:#fff7d4;border-radius:50%;box-shadow:0 0 6px #ffe9a6;animation:drift5 linear infinite}
+@keyframes drift5{to{transform:translate(14px,60vh)}}@keyframes halo{50%{box-shadow:0 0 18px #ffdf92a6}}
+#first-gift.opening{animation:enter5 1.05s ease-in both;transform-origin:50% 51%}
+@keyframes enter5{55%{opacity:1}100%{transform:scale(1.85);opacity:0;filter:brightness(1.55)}}
+@media(prefers-reduced-motion:reduce){#open-gift{animation:none}}
   </style>
   <script defer src="assets/journey.js"></script>
 </head>
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
-  <section class="screen" id="welcome">
-    <p class="eyebrow">Christmas 2026 · For my Shishi</p>
-    <h1>A little<br>Christmas magic.</h1>
-    <p class="subtitle">From Milo, with all my love.</p>
-    <div class="welcome-gift" id="first-gift" aria-hidden="true"></div>
-    <button class="action primary" id="open-gift">Open your Christmas gift ♡</button>
-    <p class="signature">God jul, elskling.</p>
-  </section>
+  <section class="screen" id="welcome" aria-label="For my Shishi">
+<div id="first-gift"><img src="assets/cover5.webp" width="941" height="1672" fetchpriority="high" alt="For my Shishi. God jul, elskling. Milo and Shishi together in a Christmas snow globe.">
+<div id="flurry" aria-hidden="true"></div>
+<button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
   <main class="story" id="story" hidden>
     <header class="story-header" id="contents">
       <div class="storybook-index">
@@ -337,7 +344,7 @@
     quizModal.addEventListener('click',e=>{if(e.target===quizModal){const r=quizModal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)quizModal.close()}});
     quizModal.addEventListener('close',()=>{clearTimeout(quizTimer);quizCheckId++;document.body.classList.remove('modal-open');quizActive=-1;if(quizOpener)quizOpener.focus({preventScroll:true});quizOpener=null});
 
-    $('first-gift').innerHTML=packageMarkup();
+    if(!reduced)for(let i=0;i<45;i++){let s=document.createElement('i');s.style.cssText='left:'+((i*37)%100)+'%;width:'+(2+i%3)+'px;aspect-ratio:1;opacity:.68;animation-duration:'+(5+i%6)+'s;animation-delay:-'+(i*.71)+'s';$('flurry').append(s)}
     const grid=$('gift-field');
     shapes.forEach(([w,h,angle],i)=>{const button=document.createElement('button');button.type='button';button.className='present';button.dataset.index=i;button.setAttribute('aria-label','Open Christmas memory '+(i+1));button.style.setProperty('--w',w+'px');button.style.setProperty('--h',h+'px');button.style.setProperty('--angle',angle+'deg');applyGiftTheme(button,i);button.innerHTML='<span class="package-wrap" aria-hidden="true">'+packageMarkup()+'</span><span class="sparkle" aria-hidden="true">✦</span><span class="tag" aria-hidden="true">Unwrap me</span>';button.addEventListener('click',()=>openMemory(i,button));grid.append(button)});
     function show(id){['welcome','story'].forEach(name=>$(name).hidden=name!==id);window.scrollTo({top:0,behavior:'instant'});if(id==='story')activateReveal()}
