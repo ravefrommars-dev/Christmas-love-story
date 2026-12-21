@@ -682,8 +682,19 @@ function draw59(now){
  flakes59=flakes59.filter(f=>f.y<615&&f.t<(f.shaken?6:4));
  if(flakes59.length)raf59=requestAnimationFrame(draw59);else ctx.clearRect(0,0,680,622)
 }
+let snowSoundAt=-Infinity;
+function snowSound(power=1){
+ try{const c=magicAudio;if(!c||c.state!=='running'||c.currentTime-snowSoundAt<.22)return;snowSoundAt=c.currentTime;
+ const t=c.currentTime,d=.48,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+ let last=0;for(let i=0;i<n;i++){last=.72*last+.28*(Math.random()*2-1);a[i]=last*(.5+.5*Math.random())}
+ const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=1800;f.Q.value=.65;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.13*Math.min(power,1.5),t+.045);g.gain.exponentialRampToValueAtTime(.001,t+d);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};
+ [1480,2217,2960].forEach((hz,i)=>magicTone(hz,hz*.998,.22,.009*Math.min(power,1.5),i*.065));
+ }catch{}
+}
+
 function snow59(power=1,shake=false){
  if(document.hidden||$('welcome').hidden)return;
+ snowSound(power);
  const rand=Math.random,shaken=shake&&!reduced;
  for(let i=0;i<(reduced?40:shaken?740:175)*power;i++)flakes59.push({shaken,x:145+rand()*390,y:548+rand()*54,vx:(rand()-.5)*900,vy:-(reduced?180:470+rand()*760)*power,r:1+rand()**2*(shaken?3.3:4.5),t:0,alpha:.38+rand()*.59,phase:rand()*6.28,color:i%8?'#fffefa':'#ffe5a4'});
  flakes59=flakes59.slice(reduced?-120:-1650);
@@ -703,11 +714,12 @@ function sense59(){
  window.removeEventListener('devicemotion',motionSnow59);prior59=null;
  if(permission59==='allow'&&!$('welcome').hidden){window.addEventListener('devicemotion',motionSnow59);hint59.textContent='Shake or tap for snow ❄'}
 }
-$('shake59').addEventListener('click',()=>snow59());
+$('shake59').addEventListener('click',()=>{magicUnlock();snow59()});
 if(permission59!=='ask')$('snowTip61').textContent=permission59==='tap'?'Tap the globe to make it snow.':'Shake your phone or tap the globe to make it snow.';
 $('begin61').addEventListener('click',async()=>{
  if($('begin61').disabled)return;
  $('begin61').disabled=true;
+ magicUnlock();
  if(permission59==='ask'){
  try{permission59=await motion59.requestPermission()==='granted'?'allow':'tap'}catch{permission59='tap'}
  }
