@@ -277,6 +277,47 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 #cinema:has(.returning) #close-cinema{opacity:0;transition:opacity .32s}
 @keyframes home55{0%{transform:none;opacity:1}24%{transform:translateY(-2%) rotate(-1deg) scale(.96);opacity:1}77%{opacity:.8}100%{transform:translate(var(--return-x),var(--return-y)) rotate(9deg) scale(.09);opacity:0}}
 @media(prefers-reduced-motion:reduce){#cinema-stage.returning #photo-shell{animation:none;opacity:0}}
+
+#after-kiss[hidden]{display:none!important}
+#envelope{background:none;border:0;display:flex;align-items:flex-start;justify-content:center;scroll-margin-top:38vh;cursor:pointer}
+#envelope span{font:clamp(24px,7vw,38px) Caveat,cursive}
+#read-note{display:block;margin:0 auto 38px;padding:12px 18px;background:transparent;border:0;color:#ffe6ba;font:24px Caveat,cursive;cursor:pointer}
+#note56{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;border:0;padding:0;margin:0;overflow:hidden;background:linear-gradient(#210e0566,#210e0544),url(assets/album.webp) center/cover;color:#46251c;text-align:left}
+#note56::backdrop{background:#190e09aa}
+html:has(#note56[open]){overflow:hidden}
+#fold56{position:absolute;z-index:6;top:max(8px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;background:#36180de6;border:1px solid #e2bc82;color:#fff5df;font:26px Georgia}
+#reader56{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:calc(62px + env(safe-area-inset-top)) 5vw calc(54px + env(safe-area-inset-bottom));outline:none}
+#paper56{width:min(100%,550px);margin:auto;padding:clamp(23px,6vw,42px);background:radial-gradient(ellipse,#fffaea,#faedd2 80%,#ebcea1);box-shadow:0 15px 48px #100600af,inset 0 0 0 6px #faebcc,inset 0 0 0 7px #c19a5c;border-radius:3px;transform-origin:50% 14%;font:clamp(23px,5.8vw,29px)/1.24 Caveat,cursive}
+#paper56 h2{font:400 1.43em/1.1 Caveat,cursive;color:#852737}
+#paper56 p{margin:1em 0}
+#paper56>p:last-of-type{color:#832735;transform:rotate(-3deg);margin-bottom:38px}
+.kiss56{text-align:center;border-top:1px solid #be945f;padding:18px 0 0;color:#7d2330}
+.kiss56 p{font-size:1.08em}
+.kiss56 button{font:18px Georgia;border:1px solid #963342;color:#762433;background:transparent;padding:12px 22px;min-width:85px;border-radius:30px}
+#kiss-yes{background:#882634;color:#fff2d6}
+#wait56{margin-top:14px;font-size:.94em}
+.mailer56{position:absolute;left:50%;top:50%;width:min(78vw,380px);aspect-ratio:1.6;translate:-50% -50%;background:linear-gradient(140deg,#e3be8b 49%,#fae5be 50%);box-shadow:0 15px 50px #140500ad;opacity:0;pointer-events:none}
+.mailer56 i{position:absolute;inset:0;background:linear-gradient(#ffedcd,#d7a76e);clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top}
+.mailer56 b{position:absolute;left:50%;top:53%;translate:-50% -50%;border-radius:50%;padding:10px;background:#891a2a;box-shadow:0 4px 9px #45201088,inset 0 0 0 3px #ac4450;font:28px/1 Georgia;color:#ffe6be}
+@media(prefers-reduced-motion:no-preference){
+#note56[open] .mailer56{animation:post56 1.55s both}
+#note56[open] .mailer56 i{animation:flap56 .68s .45s both}
+#note56[open] .mailer56 b{animation:wax56 .4s .29s both}
+#note56[open] #paper56{animation:page56 1.15s .89s cubic-bezier(.18,.71,.24,1) both}
+#note56.depart56{animation:bye56 .58s both}
+@keyframes post56{0%{opacity:0;transform:translate(var(--x56),var(--y56)) scale(.74) rotate(-7deg)}24%,67%{opacity:1;transform:none}100%{opacity:0;transform:translateY(70%)}}
+@keyframes flap56{to{transform:perspective(700px) rotateX(175deg)}}
+@keyframes wax56{to{opacity:0;transform:scale(1.7) rotate(-24deg)}}
+@keyframes page56{from{opacity:0;transform:perspective(850px) translateY(20vh) rotateX(-42deg) scale(.38);clip-path:inset(0 0 88%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes bye56{to{opacity:0;transform:translateY(9vh) scale(.9)}}}
+
+#music-dock.has-video #music-panel{opacity:1;clip-path:none;transform:none;pointer-events:auto;max-height:calc(100dvh - 85px)}
+#music-dock:not(.has-video) #slot0,#music-dock:not(.has-video) .music-help,#music-dock:not(.has-video) #stop56{display:none}
+#music-dock.has-video:not(.is-open) #music-panel{width:210px;padding:4px;border-radius:9px}
+#music-dock.has-video:not(.is-open) :is(.music-heading,.music-tabs,.music-help){display:none}
+#music-dock #slot0,#music-dock #slot0 iframe{height:200px;min-width:200px;border-radius:3px}
+#stop56{background:transparent;border:none;color:#fff1cf;font:16px Georgia;min-height:44px}
+#music-dock.has-video:not(.is-open){grid-template-columns:210px 46px;align-items:start;top:max(8px,env(safe-area-inset-top));bottom:auto}
 </style>
   <script defer src="assets/journey53.js"></script>
 </head>
@@ -287,7 +328,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 <div id="flurry" aria-hidden="true"></div>
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
   <main class="story" id="story" hidden>
-    <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#love-letter" aria-label="Love letter" style="--y:75.25%"></a></nav>
+    <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#envelope" aria-label="Love letter" style="--y:75.25%"></a></nav>
     <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>You came from Norway. I came from Chile. And somehow, we picked the same mountain.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
       <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas><svg id="threads" aria-hidden="true"><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Chile</text></g><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Norway</text></g></svg><div id="village"><span>Mont Tremblant<small>QUÉBEC · CANADA</small></span></div>
       <span class="journey-phase" id="journey-phase">Our little world</span>
@@ -301,7 +342,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
     <div class="garland" aria-hidden="true"></div>
     <div class="cabin"><article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><p class="ask">Want to hear the song that feels like us today?</p><button data-pick-song="1">Yes, play it ♡</button></article>
-    <a class="seal" href="#love-letter">For my Shishi</a></div><article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. After spending so much time apart, I am so happy that we get to spend this Christmas together and share the whole winter here in Andorra. Having you by my side is the best Christmas gift I could ask for.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
+    <button class="seal" id="envelope" aria-label="Open my letter" aria-haspopup="dialog"><span>For my Shishi</span></button></div><button id="read-note" class="read-note">Tap the envelope to open ♡</button><div id="after-kiss" hidden>
 
     <div class="garland" aria-hidden="true"></div>
     <section class="quiz-section" id="final-gifts" aria-label="Five real Christmas gifts">
@@ -315,21 +356,31 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
       <div class="quiz-gifts" id="quiz-gifts"></div>
       <p class="quiz-celebration" id="quiz-celebration" hidden>All five gifts are yours, my love. I can't wait to give them to you. ♡</p>
     </section>
-    <footer class="ending reveal"><p class="eyebrow">With all my love</p><h2>Merry Christmas, my love.</h2><p>Of all the mountains in the world, I'm so glad life brought me to yours.</p><p class="love">Jeg elsker deg ♡</p><a class="contents-return" href="#contents">Back to our little world ↑</a><button class="action" id="restart">Open your gift again</button></footer>
+    <footer class="ending reveal"><p class="eyebrow">With all my love</p><h2>Merry Christmas, my love.</h2><p>Of all the mountains in the world, I'm so glad life brought me to yours.</p><p class="love">Jeg elsker deg ♡</p><a class="contents-return" href="#contents">Back to our little world ↑</a><button class="action" id="restart">Open your gift again</button></footer></div>
 
     <aside class="music-dock" id="music-dock" aria-label="Our soundtrack">
-      <section class="music-panel" id="music-panel" inert aria-hidden="true" aria-label="Spotify music player">
-        <div class="music-heading"><strong>Our soundtrack ♡</strong><small>Spotify</small></div>
+      <section class="music-panel" id="music-panel" inert aria-hidden="true" aria-label="YouTube music player">
+        <div class="music-heading"><strong>Our soundtrack ♡</strong><button id="stop56" aria-label="Stop music">Stop ×</button></div>
         <div class="music-tabs" aria-label="Choose our song">
           <button type="button" class="music-tab" data-track="0" aria-pressed="true">Chachachá</button>
           <button type="button" class="music-tab" hidden id="second-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
         </div>
-        <div class="music-embed" id="slot0"><div id="player0"></div></div><div class="music-embed" id="slot1" hidden><div id="player1"></div></div>
-        <p class="music-help">Tap play if needed. You can keep exploring while the music plays. Spotify may play a preview.</p>
+        <div class="music-embed" id="slot0"></div>
+        <p class="music-help">Tap ▶ if the music doesn’t start.</p>
       </section>
       <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
     </aside>
   </main>
+<dialog id="note56" aria-labelledby="dear56">
+<button id="fold56" aria-label="Close letter">×</button>
+<div class="mailer56" aria-hidden="true"><i></i><b>♡</b></div>
+<div id="reader56" tabindex="0">
+<article id="paper56"><h2 id="dear56">My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. After spending so much time apart, I am so happy that we get to spend this Christmas together and share the whole winter here in Andorra. Having you by my side is the best Christmas gift I could ask for.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p>
+<div class="kiss56"><span aria-hidden="true">✧　♡　✧</span>
+<p>One little thing before you go on…<br>Can I have a kiss?</p>
+<p>Did you give me one yet?</p>
+<button id="kiss-yes">Yes ♡</button> <button id="kiss-no">No</button>
+<div role="status" id="wait56"></div></div></article></div></dialog>
   <dialog id="invite" aria-labelledby="question">✦　 ♫ 　✦<p id="question"></p><button id="yes">Yes, play it ♡</button><button id="later">Not now</button></dialog>
 <dialog class="cinema" id="cinema" aria-label="A Christmas memory">
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
@@ -367,77 +418,42 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     const $=id=>document.getElementById(id);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const songIds=["6aommJFM8i3iT4inKuDSXh","68K1PmcGiJypX7WbH8Zg4n"];
+    const songIds=["sDMxQF18yvA","Yb68qZ1EDCM"];
     const songNames=['Chachachá — Jósean Log','Partner In Crime — Ocean Alley'];
     const musicDock=$('music-dock'),musicPanel=$('music-panel'),musicToggle=$('music-toggle'),invite=$('invite');
-const players=[],ready=[],playing=[];
-let promptTrack=0,asked=false,pending=-1,fallbackTimer;
+
+let promptTrack=0,asked=false;
 function ask(i){
  promptTrack=i;if(i)asked=true;
  $('question').textContent=i?'Want to hear the song that feels like us today?':'Want to hear a song that takes me back to the very beginning of us?';
  invite.showModal();
 }
-const fullSongs=[null,null]; // Set each entry to the corresponding authorized full audio URL.
-fullSongs.forEach((src,i)=>{
- if(!src)return;
- const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.src=src;audio.style.width='100%';
- $('slot'+i).replaceChildren(audio);
- players[i]={pause:()=>audio.pause(),seek:s=>{audio.currentTime=s},play:()=>audio.play().then(()=>{if(musicTrack===i){pending=-1;clearTimeout(fallbackTimer)}else audio.pause()}).catch(()=>{if(musicTrack===i)setMusicOpen(true)})};ready[i]=true;
-});
-function startSong(i){
- if(pending!==i||!ready[i])return;
- try{players[i].pause();players[i].seek(0);players[i].play()}catch{setMusicOpen(true)}
+let musicTrack=-1;
+function setMusicOpen(open){
+ musicDock.classList.toggle('is-open',open);
+ musicPanel.inert=false;
+ musicPanel.setAttribute('aria-hidden',String(musicTrack<0&&!open));
+ musicToggle.setAttribute('aria-expanded',String(open));
+ $('music-toggle-label').textContent=open?'Smaller player':'Our music';
 }
-window.onSpotifyIframeApiReady=api=>songIds.forEach((id,i)=>{
- if(fullSongs[i]||!$('player'+i))return;
- api.createController($('player'+i),{uri:'spotify:track:'+id,startAt:0,width:'100%',height:152},c=>{
- players[i]=c;
- c.addListener('ready',()=>{ready[i]=true;startSong(i)});
- c.addListener('playback_update',e=>{
- playing[i]=!e.data.isPaused&&!e.data.isBuffering;
- if(playing[i]&&musicTrack!==i)c.pause();
- else if(playing[i]&&pending===i){pending=-1;clearTimeout(fallbackTimer);setMusicOpen(false)}
- });
- });
-});
-const sdk=document.createElement('script');sdk.src='https://open.spotify.com/embed/iframe-api/v1';sdk.async=true;document.head.append(sdk);
 function requestSong(i){
- selectMusic(i);setMusicOpen(false);pending=i;clearTimeout(fallbackTimer);
- fallbackTimer=setTimeout(()=>{
- if(pending!==i)return;
- if(!players[i])$('slot'+i).innerHTML='<iframe title="Spotify" allow="autoplay; encrypted-media" src="https://open.spotify.com/embed/track/'+songIds[i]+'"></iframe>';
- setMusicOpen(true)
- },2500);
- startSong(i);
+ if(!songIds[i])return;
+ if(i===1){asked=true;$('second-tab').hidden=false}
+ document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.track)===i)));
+ const video=document.createElement('iframe');
+ video.title=songNames[i];video.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';video.referrerPolicy='strict-origin-when-cross-origin';
+ video.src='https://www.youtube.com/embed/'+songIds[i]+'?autoplay=1&start=0&playsinline=1&controls=1&rel=0';
+ $('slot0').replaceChildren(video);
+ musicTrack=i;musicDock.classList.add('has-video');setMusicOpen(false)
 }
+function stop56(){musicTrack=-1;$('slot0').replaceChildren();musicDock.classList.remove('has-video');setMusicOpen(false)}
+function resetMusic(){stop56();asked=false;$('second-tab').hidden=true}
 $('yes').addEventListener('click',()=>{invite.close();requestSong(promptTrack)});
 $('later').addEventListener('click',()=>invite.close());
-    let musicTrack=-1;
-    function selectMusic(i){
-      if(!Number.isInteger(i)||!songIds[i])return;
-      document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.track)===i)));
-      if(i===1){asked=true;$('second-tab').hidden=false}
-      if(musicTrack===i)return;
-      pending=-1;clearTimeout(fallbackTimer);
-      if(musicTrack>=0){players[musicTrack]?.pause();if(!players[musicTrack])$('slot'+musicTrack).querySelector('iframe')?.remove()}
-      musicTrack=i;
-      $('slot0').hidden=i!==0;$('slot1').hidden=i!==1;
-    }
-    function setMusicOpen(open,returnFocus=false){
-      musicDock.classList.toggle('is-open',open);
-      musicPanel.inert=!open;
-      musicPanel.setAttribute('aria-hidden',String(!open));
-      musicToggle.setAttribute('aria-expanded',String(open));
-      $('music-toggle-label').textContent=open?'Minimize music':'Our music';
-      if(open&&musicTrack<0)selectMusic(0);
-      if(!open&&returnFocus)musicToggle.focus({preventScroll:true});
-    }
-    musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
-    document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>selectMusic(Number(b.dataset.track))));
-    document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>{requestSong(Number(b.dataset.pickSong))}));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cinema').open&&!$('quiz-modal').open&&musicDock.classList.contains('is-open'))setMusicOpen(false,true)});
-    function resetMusic(){setMusicOpen(false);pending=-1;clearTimeout(fallbackTimer);asked=false;$('second-tab').hidden=true;players.forEach(c=>c.pause());if(musicTrack>=0&&!players[musicTrack])$('slot'+musicTrack).querySelector('iframe')?.remove();musicTrack=-1;document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track==='0')))}
-
+$('stop56').addEventListener('click',stop56);
+musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
+document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>requestSong(Number(b.dataset.track))));
+document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>requestSong(Number(b.dataset.pickSong))));
     const palette=[['#a32840','#5b1727','#d66b79','#eac36d','#95611e'],['#174a53','#0a2835','#5a929c','#edc88d','#927040'],['#b97b45','#654126','#edc795','#723b38','#3d2224'],['#1e6049','#103a2e','#6d9e70','#f1ca76','#96702a'],['#c68b9a','#803f58','#f5c0cb','#fff4cc','#bc966a'],['#537397','#203757','#a0b9ce','#d9d9e7','#777c9a'],['#813847','#4e2333','#be7882','#eee1b5','#b28b55'],['#d7bb79','#876143','#f5dfb1','#a52f43','#59172c'],['#557d68','#284d42','#a5ba87','#dbc9a3','#8f7548']];
     const patterns=['repeating-linear-gradient(45deg,transparent 0 9px,#ffffff12 9px 10px,transparent 10px 20px)','radial-gradient(circle,#fff4 1px,transparent 1.8px) 0 0/13px 13px','repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 12px)','repeating-linear-gradient(-45deg,#0000 0 14px,#fff1 14px 18px,#0000 18px 30px)'];
     const shapes=[[129,105,-6],[102,142,5],[155,95,4],[119,116,-7],[96,88,8],[150,133,-3],[133,94,-6],[112,151,4],[153,116,5],[105,92,-8],[140,139,-4],[117,86,7],[99,121,-5],[154,95,6],[141,113,-5],[100,136,5],[148,138,0]];
@@ -568,7 +584,29 @@ dialog.addEventListener('close',()=>{lastTap=null;burst?.cancel();burst=null});
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeMemory()});
 stage.addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0]:null},{passive:true});
 stage.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(swipe&&t.clientY-swipe.clientY>85&&Math.abs(t.clientX-swipe.clientX)<65)closeMemory();swipe=null});
-    $('restart').addEventListener('click',()=>{seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;resetMusic();show('welcome')});
+    const note56=$('note56'),seal56=$('envelope'),read56=$('reader56'),next56=$('after-kiss');
+let exit56=0,go56=false;
+function open56(){
+ if(note56.open)return;
+ const r=seal56.getBoundingClientRect();
+ note56.style.setProperty('--x56',r.left+r.width/2-window.innerWidth/2+'px');
+ note56.style.setProperty('--y56',r.top+r.height/2-window.innerHeight/2+'px');
+ go56=false;$('wait56').textContent='';note56.classList.remove('depart56');
+ note56.showModal();read56.scrollTop=0;read56.focus({preventScroll:true});
+}
+function leave56(yes){
+ if(exit56)return;go56=yes;
+ if(yes){next56.hidden=false;$('read-note').textContent='Read my letter again ♡'}
+ note56.classList.add('depart56');
+ exit56=setTimeout(()=>note56.close(),reduced?0:590)
+}
+seal56.addEventListener('click',open56);$('read-note').addEventListener('click',open56);
+$('kiss-no').addEventListener('click',()=>{$('wait56').textContent='I’m right here, Shishi. Take your time ♡';read56.scrollTop=read56.scrollHeight});
+$('kiss-yes').addEventListener('click',()=>leave56(true));
+$('fold56').addEventListener('click',()=>leave56(false));
+note56.addEventListener('cancel',e=>{e.preventDefault();leave56(false)});
+note56.addEventListener('close',()=>{clearTimeout(exit56);exit56=0;note56.classList.remove('depart56');if(go56)$('final-gifts').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})});
+    $('restart').addEventListener('click',()=>{next56.hidden=true;$('read-note').textContent='Tap the envelope to open ♡';seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;resetMusic();show('welcome')});
     if(!reduced){for(let i=0;i<33;i++){const flake=document.createElement('span');flake.className='flake';flake.style.cssText='left:'+(i*37%100)+'%;--s:'+(2+i%4)+'px;--o:'+(0.25+(i%5)*.1)+';--t:'+(10+i%11)+'s;--d:'+(-i%13)+'s;--drift:'+(-50+i*19%110)+'px';$('snow').append(flake)}}
   </script>
 </body>
