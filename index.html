@@ -173,7 +173,77 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 #quiz-gifts .quiz-gift[data-unlocked=true]:after{content:'✓';background:#18432e;color:#ffedae;position:absolute;right:4%;top:18%;width:36px;line-height:36px;border:1px solid gold;border-radius:50%;font-size:22px}
 #quiz-gifts .quiz-gift:active{box-shadow:inset 0 0 24px #ffd38088}
 .ending{background:#23120e}.music-toggle{min-width:46px;padding:10px}.music-dock:not(.is-open) #music-toggle-label{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
-@media(prefers-reduced-motion:no-preference){#contents:after,.cabin:after,#quiz-gifts:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 41%,#ffd46b42,transparent 12%),radial-gradient(circle at 28% 36%,#ffde9040,transparent 15%);animation:hearth 3s ease-in-out infinite alternate}@keyframes hearth{from{opacity:.15}to{opacity:1}}}#gift-field:before{display:none}.bend:last-child{mask-image:linear-gradient(black 56%,transparent 64%)}.cabin{background-color:#2c150e}#quiz-gifts{display:block;width:100%}#quiz-gifts .quiz-gift{margin:0}#contents a:focus-visible{outline:3px solid #ffdf88}.story{overflow:clip}#welcome{touch-action:pan-y}</style>
+@media(prefers-reduced-motion:no-preference){#contents:after,.cabin:after,#quiz-gifts:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 41%,#ffd46b42,transparent 12%),radial-gradient(circle at 28% 36%,#ffde9040,transparent 15%);animation:hearth 3s ease-in-out infinite alternate}@keyframes hearth{from{opacity:.15}to{opacity:1}}}#gift-field:before{display:none}.bend:last-child{mask-image:linear-gradient(black 56%,transparent 64%)}.cabin{background-color:#2c150e}#quiz-gifts{display:block;width:100%}#quiz-gifts .quiz-gift{margin:0}#contents a:focus-visible{outline:3px solid #ffdf88}.story{overflow:clip}#welcome{touch-action:pan-y}@font-face{font-family:Caveat;src:url(assets/Caveat_400Regular.ttf) format('truetype');font-display:swap}
+#cinema{overflow:hidden;overscroll-behavior:none;background:#20110b;touch-action:pan-y pinch-zoom}
+#cinema::backdrop{background:#180d09;backdrop-filter:none}
+#cinema[open]{display:block}
+#cinema-stage{width:100%;height:100%;min-height:0;overflow:hidden;padding:0;background:linear-gradient(#190b0433,#16080105),url(assets/album.webp) center/cover;perspective:1000px}
+#cinema-stage:before{display:none}
+#close-cinema{right:max(14px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));border:1px solid #ffe7c072;background:#28160cc9;color:#fff4da;min-width:44px;min-height:44px;font-size:1.45rem;outline:none;box-shadow:0 3px 16px #20090044}
+#close-cinema:focus-visible{outline:2px solid #ffde99;outline-offset:2px}
+#cinema-package{inset:0;width:100%;height:100%;transform:none;transition:none;opacity:1;z-index:2;pointer-events:none;overflow:hidden}
+#cinema-package:after{display:none}
+.trail-shot{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);transform-origin:var(--cx) var(--cy);background:var(--art) center/100% 100%;transform:translate(var(--sx),var(--sy)) scaleX(var(--flip));box-shadow:0 0 30px #2c1408}
+.trail-shot.upper{clip-path:polygon(0 0,100% 0,100% var(--cut),0 var(--cut))}
+.trail-shot.lower{clip-path:polygon(0 var(--cut),100% var(--cut),100% 100%,0 100%)}
+#cinema-stage.entering .trail-shot{transform:translate(var(--dx),var(--dy)) scale(var(--zoom)) scaleX(var(--flip));transition:transform .73s cubic-bezier(.21,.65,.21,1)}
+#cinema-stage.cinema-unbox .upper{translate:0 -22%;rotate:-7deg;opacity:0;transition:translate .9s ease,rotate .9s,opacity .7s .08s}
+#cinema-stage.cinema-unbox .lower{translate:0 18%;opacity:0;transition:translate .85s ease,opacity .65s .15s}
+#cinema-stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3;background:radial-gradient(ellipse at center,#fff9dc 2%,#ffda83bd 18%,#e8903250 45%,transparent 72%)}
+#cinema-stage.cinema-unbox:after{animation:bloom52 1.15s ease-out}
+@keyframes bloom52{0%{opacity:0;transform:scale(.15,.02)}30%{opacity:1;transform:scale(1.4,.65)}100%{opacity:0;transform:scale(2)}}
+#photo-shell{position:absolute;inset:0;width:100%;height:100%;padding:calc(62px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));gap:0;opacity:0;transform:translateY(13%) rotateX(20deg) scale(.16);transition:none;pointer-events:none}
+#cinema-stage.cinema-reveal #photo-shell{opacity:1;transform:none;transition:opacity .38s,transform 1.04s cubic-bezier(.16,.78,.17,1)}
+#photo-frame{position:relative;pointer-events:auto;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:min(88vw,620px);padding:clamp(8px,2.45vw,14px);border-radius:3px;background:linear-gradient(120deg,#fffaf0,#f9ebd6);box-shadow:0 16px 34px #14060398,0 3px 4px #18080570,inset 0 0 0 1px #fff9;transform:rotate(var(--tilt))}
+#photo-frame:before{content:'';position:absolute;top:-11px;left:34%;width:32%;height:26px;background:repeating-linear-gradient(45deg,#95232bce 0 7px,#f1d1a6ca 7px 9px,#7f1d23cc 9px 16px);transform:rotate(-4deg);box-shadow:0 2px 2px #45231122;clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%)}
+#memory-image{max-width:min(82vw,588px);max-height:calc(100dvh - 211px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:auto;height:auto;border-radius:1px;background:#ebd9be}
+#memory-caption{width:0;min-width:100%;max-width:100%;color:#502b21;text-shadow:none;font:400 clamp(21px,5.9vw,32px)/1.06 Caveat,cursive;padding:14px 3px 6px;text-wrap:balance}
+#memory-caption:after{content:' ♡';color:#a42b36}
+#cinema-stage.cinema-reveal #memory-caption{animation:caption-arrive .65s .67s both}
+#particles{position:absolute;inset:0;pointer-events:none;z-index:6}
+#cinema .particle{background:#fff5c0;box-shadow:0 0 8px #ffae36}
+#back-to-gifts{display:none}
+#cinema-stage.leaving #photo-shell{transform:translateY(12%) scale(.72);opacity:0;transition:.28s ease-in}
+#cinema-stage.leaving{transition:opacity .28s;opacity:0}
+#cinema-stage:not(.cinema-reveal) #photo-frame{pointer-events:none}
+#photo-frame.failed{width:min(80vw,340px)}
+#photo-frame.failed #memory-caption{display:none}
+@media(max-height:530px){#photo-shell{padding:18px 0}#memory-image{max-height:calc(100dvh - 120px);max-width:72vw}#memory-caption{font-size:20px;min-width:min(60vw,330px);width:auto}#photo-frame{padding:7px}}
+@media(prefers-reduced-motion:reduce){#cinema-package,#particles{display:none}#cinema-stage.cinema-reveal #memory-caption{animation:none}}
+#photo-frame{min-width:min(68vw,320px)}#memory-caption{margin:0;text-align:center}#cinema-package{filter:none}
+@media(prefers-reduced-motion:reduce){#cinema-stage:after,#photo-shell{animation:none!important;transition:none!important}}
+
+#invite{background:linear-gradient(#28130399,#1c0d06cd),url(assets/album.webp) center/cover;color:#fff4d9;width:min(91vw,420px);border:1px solid #dfbd84;border-radius:22px;padding:48px 24px;text-align:center;box-shadow:0 24px 70px #0009}
+#invite::backdrop{background:#100907aa;backdrop-filter:blur(7px)}
+#invite p,#songs .ask{font:italic clamp(23px,6vw,31px)/1.22 Georgia;color:#fff6de;text-shadow:0 2px 8px #170800;margin:20px auto}
+#invite button,#songs button{min-height:46px;padding:11px 18px;font:17px Georgia;border-radius:32px;color:#40251c;background:#f6d699;border:1px solid #efcf95;margin:4px}
+#invite #later{background:#21130a88;color:#fff5db}
+.music-embed iframe{width:100%;border:0;height:152px}.music-embed[hidden],.music-tab[hidden]{display:none!important}
+
+#quiz-modal::backdrop{background:linear-gradient(#190b0644,#170a0566),url(assets/album.webp) center/cover;backdrop-filter:none}
+#quiz-modal{width:min(88vw,410px);background:radial-gradient(ellipse at top,#fffdf5,#fbefd8 66%,#efd8ae);color:#48291f;border:0;border-radius:6px;box-shadow:0 24px 60px #160603aa}
+#quiz-stage{padding:28px 24px 14px;position:relative}
+#quiz-stage:before{content:'';position:absolute;inset:8px;border:3px double #b88849aa;pointer-events:none;border-radius:3px}
+#quiz-kicker{color:#884027;font:12px Georgia;letter-spacing:2px}
+#quiz-kicker:before,#quiz-kicker:after{content:' ✦ ';color:#ae7936}
+#quiz-close{background:transparent;color:#71392a;border:none;outline-offset:-7px}
+#quiz-close:focus-visible{outline:1px solid #98412c}
+#quiz-package{filter:drop-shadow(0 10px 9px #73370f44)}
+#quiz-dialog-title{color:#672731;font:400 clamp(26px,7.8vw,35px)/1.04 Caveat,cursive;text-shadow:none}
+#quiz-form label{position:absolute;clip-path:inset(100%)}
+#quiz-answer{text-align:center;border:0;border-bottom:1px solid #b18051;border-radius:0;background:transparent;font:italic 19px Georgia;outline-color:#8a4032}
+#quiz-answer::placeholder{color:#795849}
+#quiz-submit,#quiz-continue{background:linear-gradient(#a33340,#731b2a);color:#fff4db;border:1px solid #bf8d4d;box-shadow:0 5px 11px #72251d38,inset 0 0 0 3px #8c2332,inset 0 0 0 4px #e2bd8077;font:17px Georgia;margin-top:10px}
+#quiz-feedback{color:#842631}#quiz-ticket{background:transparent;border:0;border-top:1px dashed #b28553;box-shadow:none}
+#quiz-ticket .ticket-dedication{font:25px Caveat,cursive;color:#8f2534}
+@media(prefers-reduced-motion:no-preference){
+#quiz-modal[open]{animation:unfold .77s cubic-bezier(.17,.72,.2,1) both}
+#quiz-modal[open] #quiz-stage:not(.quiz-opening):not(.quiz-revealed) #quiz-package{animation:liftgift .85s .12s both}
+#quiz-modal[open] #quiz-dialog-title,#quiz-modal[open] #quiz-form{animation:ink .55s .42s backwards}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) translateY(24vh) rotateX(46deg) rotate(-8deg) scale(.55)}65%{opacity:1;transform:perspective(900px) translateY(-1vh) rotateX(-3deg) rotate(1deg) scale(1.01)}to{transform:none}}
+@keyframes liftgift{from{transform:translateY(30px) scale(.4);opacity:0}65%{transform:translateY(-6px) rotate(-5deg) scale(1.08)}to{transform:none;opacity:1}}
+@keyframes ink{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
   <script defer src="assets/journey.js"></script>
 </head>
 <body>
@@ -196,7 +266,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     <header class="memory-heading" id="memories"><h2>Little pieces of us</h2><p>Follow the footprints and tap each gift.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
     <div class="garland" aria-hidden="true"></div>
-    <div class="cabin"><article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><div class="song-choices"><button type="button" class="song-card" data-pick-song="0"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Chachachá</strong><small>Jósean Log</small></span><span class="song-arrow" aria-hidden="true">→</span></button><button type="button" class="song-card" data-pick-song="1"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Partner In Crime</strong><small>Ocean Alley</small></span><span class="song-arrow" aria-hidden="true">→</span></button></div></article>
+    <div class="cabin"><article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><p class="ask">Want to hear the song that feels like us today?</p><button data-pick-song="1">Yes, play it ♡</button></article>
     <a class="seal" href="#love-letter">For my Shishi</a></div><article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. After spending so much time apart, I am so happy that we get to spend this Christmas together and share the whole winter here in Andorra. Having you by my side is the best Christmas gift I could ask for.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
 
     <div class="garland" aria-hidden="true"></div>
@@ -218,19 +288,20 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
         <div class="music-heading"><strong>Our soundtrack ♡</strong><small>Spotify</small></div>
         <div class="music-tabs" aria-label="Choose our song">
           <button type="button" class="music-tab" data-track="0" aria-pressed="true">Chachachá</button>
-          <button type="button" class="music-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
+          <button type="button" class="music-tab" hidden id="second-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
         </div>
-        <iframe class="music-embed" id="music-embed" title="Spotify player" src="about:blank" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <div class="music-embed" id="slot0"><div id="player0"></div></div><div class="music-embed" id="slot1" hidden><div id="player1"></div></div>
         <p class="music-help">Press play, then minimize to keep exploring. Playback may be a preview.</p>
       </section>
       <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
     </aside>
   </main>
-  <dialog class="cinema" id="cinema" aria-label="A Christmas memory">
+  <dialog id="invite" aria-labelledby="question">✦　 ♫ 　✦<p id="question"></p><button id="yes">Yes, play it ♡</button><button id="later">Not now</button></dialog>
+<dialog class="cinema" id="cinema" aria-label="A Christmas memory">
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
     <div class="cinema-stage" id="cinema-stage">
       <div class="cinema-package" id="cinema-package" aria-hidden="true"></div>
-      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><p class="photo-error">This memory could not load. Close and try opening the gift again.</p></div><p class="photo-caption" id="memory-caption"></p><button class="action" id="back-to-gifts">Back to our presents</button></div>
+      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><p class="photo-error">This memory could not load. Close and try opening the gift again.</p><p class="photo-caption" id="memory-caption"></p></div><button class="action" id="back-to-gifts">Back to our presents</button></div>
       <div id="particles" aria-hidden="true"></div>
     </div>
   </dialog>
@@ -250,7 +321,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
       </form>
       <div class="quiz-ticket" id="quiz-ticket" hidden>
         <span class="ticket-icon" aria-hidden="true">♡</span>
-        <strong>You unlocked a real Christmas gift!</strong>
+        <strong>This one’s yours, Shishi!</strong>
         <p id="quiz-message"></p>
         <p class="ticket-dedication">With love, Milo.</p>
         <button class="action" id="quiz-continue" type="button">Back to my gifts</button>
@@ -264,15 +335,52 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 
     const songIds=["6aommJFM8i3iT4inKuDSXh","68K1PmcGiJypX7WbH8Zg4n"];
     const songNames=['Chachachá — Jósean Log','Partner In Crime — Ocean Alley'];
-    const musicDock=$('music-dock'),musicPanel=$('music-panel'),musicToggle=$('music-toggle'),musicEmbed=$('music-embed');
+    const musicDock=$('music-dock'),musicPanel=$('music-panel'),musicToggle=$('music-toggle'),invite=$('invite');
+const players=[],ready=[],playing=[];
+let promptTrack=0,asked=false,pending=-1,fallbackTimer;
+function ask(i){
+ promptTrack=i;if(i)asked=true;
+ $('question').textContent=i?'Want to hear the song that feels like us today?':'Want to hear a song that takes me back to the very beginning of us?';
+ invite.showModal();
+}
+function startSong(i){
+ if(pending!==i||!ready[i])return;
+ try{players[i].seek(0);players[i].play()}catch{setMusicOpen(true)}
+}
+window.onSpotifyIframeApiReady=api=>songIds.forEach((id,i)=>{
+ if(!$('player'+i))return;
+ api.createController($('player'+i),{uri:'spotify:track:'+id,width:'100%',height:152},c=>{
+ players[i]=c;
+ c.addListener('ready',()=>{ready[i]=true;startSong(i)});
+ c.addListener('playback_update',e=>{
+ playing[i]=!e.data.isPaused&&!e.data.isBuffering;
+ if(playing[i]&&musicTrack!==i)c.pause();
+ else if(playing[i]&&pending===i){pending=-1;clearTimeout(fallbackTimer);setMusicOpen(false)}
+ });
+ });
+});
+const sdk=document.createElement('script');sdk.src='https://open.spotify.com/embed/iframe-api/v1';sdk.async=true;document.head.append(sdk);
+function requestSong(i){
+ selectMusic(i);setMusicOpen(false);pending=i;clearTimeout(fallbackTimer);
+ fallbackTimer=setTimeout(()=>{
+ if(pending!==i)return;
+ if(!players[i]&&$('player'+i))$('slot'+i).innerHTML='<iframe title="Spotify" allow="autoplay; encrypted-media" src="https://open.spotify.com/embed/track/'+songIds[i]+'"></iframe>';
+ setMusicOpen(true)
+ },2500);
+ startSong(i);
+}
+$('yes').addEventListener('click',()=>{invite.close();requestSong(promptTrack)});
+$('later').addEventListener('click',()=>invite.close());
     let musicTrack=-1;
     function selectMusic(i){
       if(!Number.isInteger(i)||!songIds[i])return;
       document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.track)===i)));
+      if(i===1){asked=true;$('second-tab').hidden=false}
       if(musicTrack===i)return;
+      pending=-1;clearTimeout(fallbackTimer);
+      if(musicTrack>=0){players[musicTrack]?.pause();if(!players[musicTrack])$('slot'+musicTrack).querySelector('iframe')?.remove()}
       musicTrack=i;
-      musicEmbed.title='Spotify player — '+songNames[i];
-      musicEmbed.src='https://open.spotify.com/embed/track/'+songIds[i]+'?utm_source=generator&theme=0';
+      $('slot0').hidden=i!==0;$('slot1').hidden=i!==1;
     }
     function setMusicOpen(open,returnFocus=false){
       musicDock.classList.toggle('is-open',open);
@@ -285,9 +393,9 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     }
     musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
     document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>selectMusic(Number(b.dataset.track))));
-    document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>{selectMusic(Number(b.dataset.pickSong));setMusicOpen(true);musicToggle.focus({preventScroll:true})}));
+    document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>{requestSong(Number(b.dataset.pickSong))}));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cinema').open&&!$('quiz-modal').open&&musicDock.classList.contains('is-open'))setMusicOpen(false,true)});
-    function resetMusic(){setMusicOpen(false);musicTrack=-1;musicEmbed.src='about:blank';musicEmbed.title='Spotify player';document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track==='0')))}
+    function resetMusic(){setMusicOpen(false);pending=-1;clearTimeout(fallbackTimer);asked=false;$('second-tab').hidden=true;players.forEach(c=>c.pause());if(musicTrack>=0&&!players[musicTrack])$('slot'+musicTrack).querySelector('iframe')?.remove();musicTrack=-1;document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track==='0')))}
 
     const palette=[['#a32840','#5b1727','#d66b79','#eac36d','#95611e'],['#174a53','#0a2835','#5a929c','#edc88d','#927040'],['#b97b45','#654126','#edc795','#723b38','#3d2224'],['#1e6049','#103a2e','#6d9e70','#f1ca76','#96702a'],['#c68b9a','#803f58','#f5c0cb','#fff4cc','#bc966a'],['#537397','#203757','#a0b9ce','#d9d9e7','#777c9a'],['#813847','#4e2333','#be7882','#eee1b5','#b28b55'],['#d7bb79','#876143','#f5dfb1','#a52f43','#59172c'],['#557d68','#284d42','#a5ba87','#dbc9a3','#8f7548']];
     const patterns=['repeating-linear-gradient(45deg,transparent 0 9px,#ffffff12 9px 10px,transparent 10px 20px)','radial-gradient(circle,#fff4 1px,transparent 1.8px) 0 0/13px 13px','repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 12px)','repeating-linear-gradient(-45deg,#0000 0 14px,#fff1 14px 18px,#0000 18px 30px)'];
@@ -304,7 +412,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
       {question:'Which ski resort brought us together for the first time?',message:'The place where our little story began.'},
       {question:'What was the weather like when we shared our first kiss?',message:'I wish I could go back to that moment with you.'},
       {question:'What kind of restaurant did we go to on our first date?',message:'I still love thinking about our first little date.'},
-      {question:'What do you call me with love?',message:'However you call me, I will always be yours.'},
+      {question:'What’s your favourite nickname for me?',message:'I love the way you say it.'},
       {question:'Which country did we travel to for one of our most special adventures?',message:'Another beautiful adventure I will always remember.'}
     ];
     const quizThemes=[0,5,3,4,7],quizShapes=[[108,90,-6],[94,111,5],[125,87,3],[107,103,-4],[126,102,0]];
@@ -334,7 +442,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
       quizStage.classList.remove('quiz-opening');quizStage.classList.add('quiz-revealed');
       quizForm.hidden=true;quizTicket.hidden=false;
       $('quiz-dialog-title').textContent='Gift '+(i+1)+' unlocked!';
-      $('quiz-message').textContent=quizData[i].message+" I'll give this one to you in person.";
+      $('quiz-message').textContent=quizData[i].message+" Look up, Shishi. I’ve got something for you.";
       if(focus)$('quiz-dialog-title').focus({preventScroll:true});
     }
     quizForm.addEventListener('submit',async e=>{
@@ -368,7 +476,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     const grid=$('gift-field');
     shapes.forEach(([w,h,angle],i)=>{const button=document.createElement('button');button.type='button';button.className='present';button.dataset.index=i;button.setAttribute('aria-label','Open Christmas memory '+(i+1));button.style.setProperty('--w',w+'px');button.style.setProperty('--h',h+'px');button.style.setProperty('--angle',angle+'deg');applyGiftTheme(button,i);button.innerHTML='<span class="package-wrap" aria-hidden="true">'+packageMarkup()+'</span><span class="sparkle" aria-hidden="true">✦</span><span class="tag" aria-hidden="true">Unwrap me</span>';button.addEventListener('click',()=>openMemory(i,button));if(i%3===0){const bend=document.createElement('div');bend.className='bend';grid.append(bend)}button.dataset.num=i+1;grid.lastElementChild.append(button)});
     function show(id){['welcome','story'].forEach(name=>$(name).hidden=name!==id);window.scrollTo({top:0,behavior:'instant'});if(id==='story')activateReveal()}
-    $('open-gift').addEventListener('click',()=>{$('open-gift').disabled=true;$('first-gift').classList.add('opening');setTimeout(()=>show('story'),reduced?0:1050)});
+    $('open-gift').addEventListener('click',()=>{$('open-gift').disabled=true;$('first-gift').classList.add('opening');setTimeout(()=>{show('story');ask(0)},reduced?0:1050)});
     let touchStartY=null;
     $('welcome').addEventListener('touchstart',e=>{touchStartY=e.touches[0].clientY},{passive:true});
     $('welcome').addEventListener('touchend',e=>{if(touchStartY!==null&&touchStartY-e.changedTouches[0].clientY>58)$('open-gift').click();touchStartY=null},{passive:true});
@@ -379,9 +487,20 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     function updateProgress(){ $('progress').textContent=seen.size+' of '+total+' gifts opened';$('menu-count').textContent=seen.size===0?'17 memories to discover':seen.size+' of '+total+' gifts opened'; }
     const dialog=$('cinema'),stage=$('cinema-stage'),memoryImage=$('memory-image'),frame=$('photo-frame'),particleRoot=$('particles');
     for(let i=0;i<34;i++){const el=document.createElement('span');el.className='particle';const a=i*2.39996,r=100+(i%8)*24;el.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');el.style.setProperty('--y',Math.round(Math.sin(a)*r-25)+'px');el.style.setProperty('--delay',(i%5)*27+'ms');particleRoot.append(el)}
-    function openMemory(i,button){if(dialog.open)return;active=i;opener=button;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.remove('cinema-unbox','cinema-reveal');frame.classList.remove('failed');memoryImage.removeAttribute('src');memoryImage.alt='Our memory '+(i+1)+' of '+total;$('memory-caption').textContent=captions[i]+' ♡';const pack=$('cinema-package');pack.innerHTML=packageMarkup();applyGiftTheme(pack,i);document.body.classList.add('modal-open');dialog.showModal();$('close-cinema').focus({preventScroll:true});let timeReady=false,imageReady=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;stage.classList.add('cinema-reveal');seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{if(dialog.open&&active===i)stage.classList.add('cinema-unbox')},reduced?0:100);timer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:1120)}
-    function closeMemory(){if(dialog.open)dialog.close()}
-    $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null});
+    function openMemory(i,button){if(dialog.open)return;active=i;opener=button;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.remove('cinema-unbox','cinema-reveal');frame.classList.remove('failed');memoryImage.removeAttribute('src');memoryImage.alt='Our memory '+(i+1)+' of '+total;$('memory-caption').textContent=captions[i];const pack=$('cinema-package');const rect=button.parentElement.getBoundingClientRect(),flip=Math.floor(i/3)%2?-1:1,w=rect.width,h=rect.height,x=w*[.69,.35,.67][i%3],y=h*[.19,.48,.77][i%3];
+pack.innerHTML='<div class="trail-shot upper"></div><div class="trail-shot lower"></div>';
+stage.style.setProperty('--tilt',i%2?'1deg':'-1deg');document.body.classList.add('modal-open');dialog.showModal();$('close-cinema').focus({preventScroll:true});const vars={bw:w,bh:h,cx:x,cy:y,sx:rect.left+(flip<0?w-2*x:0),sy:rect.top,dx:stage.clientWidth/2-x,dy:stage.clientHeight/2-y};
+for(const [k,v] of Object.entries(vars))pack.style.setProperty('--'+k,v+'px');
+pack.style.setProperty('--flip',flip);pack.style.setProperty('--zoom',Math.max(1.3,Math.min(1.85,stage.clientWidth/w*1.6)));
+pack.style.setProperty('--art','url(assets/trail'+(flip<0?'2':'')+'.webp)');pack.style.setProperty('--cut',['19.5%','47.3%','77.3%'][i%3]);
+void pack.offsetWidth;stage.classList.add('entering');
+let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:280)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:740)}
+    function closeMemory(){if(!dialog.open||stage.classList.contains('leaving'))return;active=null;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.add('leaving');setTimeout(()=>dialog.close(),reduced?0:280)}
+    $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');stage.classList.remove('entering','leaving');$('cinema-package').replaceChildren();memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null;if(seen.size===total&&!asked)ask(1)});
+    let swipe;
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeMemory()});
+stage.addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0]:null},{passive:true});
+stage.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(swipe&&t.clientY-swipe.clientY>85&&Math.abs(t.clientX-swipe.clientX)<65)closeMemory();swipe=null});
     $('restart').addEventListener('click',()=>{seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;resetMusic();show('welcome')});
     if(!reduced){for(let i=0;i<33;i++){const flake=document.createElement('span');flake.className='flake';flake.style.cssText='left:'+(i*37%100)+'%;--s:'+(2+i%4)+'px;--o:'+(0.25+(i%5)*.1)+';--t:'+(10+i%11)+'s;--d:'+(-i%13)+'s;--drift:'+(-50+i*19%110)+'px';$('snow').append(flake)}}
   </script>
