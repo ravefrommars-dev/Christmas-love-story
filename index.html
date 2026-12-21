@@ -370,7 +370,14 @@ html:has(#note56[open]){overflow:hidden}
 @keyframes snow63{to{background-position:49px 219px,-83px 460px}}
 @media(prefers-reduced-motion:reduce){#finale63,#finale63:before,#finale63:after,#letter63{animation:none!important}}</style>
   <script defer src="assets/journey53.js"></script>
-</head>
+<style>
+#secretGlass{position:absolute;left:18%;top:32%;width:64%;height:29%;z-index:6;pointer-events:none;display:grid;place-items:center;color:#fff8e2;text-align:center;font:italic 700 clamp(17px,5vw,30px) Georgia;opacity:0;transition:opacity 1s;text-shadow:0 0 12px #fff,0 2px 8px #234;background:radial-gradient(ellipse,#cce9f855,transparent 70%);border-radius:50%}
+#secretGlass.shown{opacity:1}#secretHint{position:absolute;top:30%;left:50%;transform:translateX(-50%);z-index:7;background:#172b2977;color:#fff5df;border:1px solid #fff5df55;border-radius:20px;font:italic 12px Georgia;padding:5px 10px;white-space:nowrap}
+#worldMagic{margin:18px 0 8px;padding:14px 8px;border-radius:16px;background:#142e3c;color:#fff1d0;overflow:hidden}#worldMagic svg{width:100%;height:auto;display:block}#worldMagic .route{stroke-dasharray:500;stroke-dashoffset:500}#worldMagic.go .route{animation:routeMagic 2.5s ease forwards}@keyframes routeMagic{to{stroke-dashoffset:0}}
+#auroraMagic{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#auroraMagic i{position:absolute;inset:-20% -35% 25%;background:conic-gradient(from 80deg at 50% 20%,transparent 0deg,#46efb744 45deg,transparent 85deg,#a88bff44 115deg,transparent 170deg);filter:blur(25px);transform:translate(var(--ax,0px),var(--ay,0px)) rotate(-12deg);animation:auroraMagic 12s ease-in-out infinite alternate}@keyframes auroraMagic{to{opacity:.45;scale:1.15}}
+#goldKeyMagic{display:block;margin:12px auto;background:transparent;border:0;color:#b88b40;font-size:22px;opacity:.68}#keyMessageMagic{padding:20px;border:1px solid #d5b66e;border-radius:18px;background:#172b29;color:#fff3d8;text-align:center}#keyMessageMagic::backdrop{background:#07151bcc}#keyMessageMagic button,#endingMagic button{border:1px solid #e5c780;border-radius:24px;padding:10px 20px;background:#8b233b;color:#fff5df}
+#endingMagic{max-width:90vw;width:420px;border:1px solid #e5c780;border-radius:25px;padding:34px 22px;color:#fff5df;text-align:center;background:radial-gradient(ellipse at top,#275d62,#14263e 70%);overflow:hidden}#endingMagic::backdrop{background:#07151be8}#endingMagic .snowEnd{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#fff7 1px,transparent 2px);background-size:47px 61px,73px 89px;animation:snowEnd 7s linear infinite}@keyframes snowEnd{to{background-position:0 122px,0 178px}}#endingMagic h2,#endingMagic p,#endingMagic button{position:relative}#paper56 .writingMagic{clip-path:inset(0 100% 0 0);animation:writeMagic 1.1s ease forwards;animation-delay:var(--wd)}@keyframes writeMagic{to{clip-path:inset(0)}}@media(prefers-reduced-motion:reduce){#paper56 .writingMagic,#worldMagic.go .route,#auroraMagic i,#endingMagic .snowEnd{animation:none;clip-path:none;stroke-dashoffset:0}}
+</style></head>
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <section id="intro61" aria-labelledby="name61">
@@ -384,9 +391,9 @@ html:has(#note56[open]){overflow:hidden}
 </div></section>
 <section class="screen" hidden id="welcome" tabindex="-1" aria-label="For my Shishi">
 <div id="first-gift"><img src="assets/cover5.webp" width="941" height="1672" fetchpriority="high" alt="For my Shishi. God jul, elskling. Milo and Shishi together in a Christmas snow globe.">
-<div id="flurry" aria-hidden="true"></div><canvas id="storm59" width="680" height="622" aria-hidden="true"></canvas><button id="shake59" type="button"><span id="hint59" aria-live="polite">Tap the globe for snow ❄</span></button>
+<div id="secretGlass" aria-live="polite">Jeg elsker deg,<br>Shishi. ♡</div><button id="secretHint" type="button">A little secret in the glass ✧</button><div id="flurry" aria-hidden="true"></div><canvas id="storm59" width="680" height="622" aria-hidden="true"></canvas><button id="shake59" type="button"><span id="hint59" aria-live="polite">Tap the globe for snow ❄</span></button>
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
-  <main class="story" id="story" hidden>
+  <main class="story" id="story" hidden><div id="auroraMagic" aria-hidden="true"><i></i></div>
     <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#envelope" aria-label="Love letter" style="--y:75.25%"></a><button id="reset-all" type="button" style="position:absolute;bottom:3%;left:50%;transform:translateX(-50%);z-index:4;border:1px solid #d7b97b80;border-radius:20px;padding:6px 13px;background:#172b29;color:#fff3d8;font:inherit;font-size:11px;white-space:nowrap">↻ Reset everything</button><span id="guide58">Keep scrolling for more surprises <b aria-hidden="true">↓</b></span></nav>
     <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>You came from Norway. I came from Chile. And somehow, we picked the same mountain.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
       <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas><svg id="threads" aria-hidden="true"><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Chile</text></g><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Norway</text></g></svg><div id="village"><span>Mont Tremblant<small>QUÉBEC · CANADA</small></span></div>
@@ -395,7 +402,7 @@ html:has(#note56[open]){overflow:hidden}
       <div class="journey-pin" id="journey-pin" aria-hidden="true"><span class="journey-heart"><i>♡</i></span></div>
       <div class="journey-destination" id="journey-destination"><span class="destination-mountains" aria-hidden="true"><i></i><b></b></span><span><strong>Mont Tremblant</strong><small>Québec, Canada</small></span></div>
       <div class="journey-track" aria-hidden="true"><span id="journey-progress"></span></div>
-    </div><a href="https://www.google.com/maps/search/?api=1&amp;query=Mont+Tremblant+Quebec+Canada" target="_blank" rel="noopener">Find our mountain on the map</a></article>
+    </div><div id="worldMagic"><svg viewBox="0 0 320 150" role="img" aria-label="Illustrated world journey from Chile and Norway to Mont Tremblant and Andorra"><g fill="#527d79" opacity=".65"><path d="M28 23L66 13 106 25 118 48 88 67 78 89 60 67 39 54Z"/><path d="M91 77L119 86 132 104 107 144 95 121Z"/><path d="M152 32L177 13 204 23 218 44 199 65 171 56Z"/><path d="M161 67L194 63 213 89 190 129 172 105Z"/><path d="M205 24L275 20 308 43 285 78 247 65 226 83 206 52Z"/></g><g fill="none" stroke="#ffda8b" stroke-width="2" stroke-linecap="round"><path class="route" d="M104 124 Q35 85 83 43 M180 25 Q132 -5 83 43 M83 43 Q130 7 172 51"/></g><g fill="#fff4d3" font-size="9" font-family="Georgia"><circle cx="104" cy="124" r="3"/><text x="110" y="134">Chile</text><circle cx="180" cy="25" r="3"/><text x="186" y="22">Norway</text><circle cx="83" cy="43" r="3"/><text x="12" y="37">Mont Tremblant</text><circle cx="172" cy="51" r="4"/><text x="180" y="56">Andorra ♡</text></g></svg><small>Two beginnings. One mountain. Christmas together.</small></div><button id="goldKeyMagic" type="button" aria-label="A hidden golden key">⚿</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Mont+Tremblant+Quebec+Canada" target="_blank" rel="noopener">Find our mountain on the map</a></article>
     <div class="garland" aria-hidden="true"></div>
     <header class="memory-heading" id="memories"><h2>Little pieces of us</h2><p>Follow the footprints and tap each gift.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
@@ -449,7 +456,7 @@ html:has(#note56[open]){overflow:hidden}
 <p>Did you give me one yet?</p>
 <button id="kiss-yes">Yes ♡</button> <button id="kiss-no">No</button>
 <div role="status" id="wait56"></div></div></article></div></dialog>
-  <dialog id="invite" aria-labelledby="question">✦　 ♫ 　✦<p id="question"></p><button id="yes">Yes, play it ♡</button><button id="later">Not now</button></dialog>
+  <dialog id="keyMessageMagic"><h2>A little secret ♡</h2><p>Even on the other side of the world, my heart always finds you.</p><p>Jeg elsker deg, Shishi.</p><audio id="voiceMagic" controls hidden preload="none"></audio><button id="keyCloseMagic">Keep this secret ♡</button></dialog><dialog id="endingMagic"><div class="snowEnd" aria-hidden="true"></div><h2>Merry Christmas, my Shishi</h2><p>The best gift this Christmas isn't inside any box. It's having you here with me.</p><p>Jeg elsker deg, Shishi. ♡</p><button id="endingCloseMagic">Come give me a hug ♡</button></dialog><dialog id="invite" aria-labelledby="question">✦　 ♫ 　✦<p id="question"></p><button id="yes">Yes, play it ♡</button><button id="later">Not now</button></dialog>
 <dialog class="cinema" id="cinema" aria-label="A Christmas memory">
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
     <div class="cinema-stage" id="cinema-stage">
@@ -781,7 +788,7 @@ function returnToTrail(){
 memoryImage.addEventListener('click',e=>{
  if(burst||active===null)return;const t=performance.now();
  if(lastTap&&t-lastTap.t<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<60){
- lastTap=null;$('tap60').style.visibility='hidden';const heart=$('loveburst');heart.style.top=(memoryImage.offsetTop+memoryImage.offsetHeight/2)+'px';
+ lastTap=null;heartMagic();$('tap60').style.visibility='hidden';const heart=$('loveburst');heart.style.top=(memoryImage.offsetTop+memoryImage.offsetHeight/2)+'px';
  burst?.cancel();burst=heart.animate((reduced?[1,1,1,1]:[.3,1.18,1,.82]).map((s,k)=>({opacity:[0,1,1,0][k],offset:[0,.22,.68,1][k],transform:'translateY(-50%) scale('+s+')'})),{duration:980,easing:'ease-out'});burst.onfinish=returnToTrail;
  }else lastTap={t,x:e.clientX,y:e.clientY};
 });
@@ -798,7 +805,7 @@ function open56(){
  note56.style.setProperty('--x56',r.left+r.width/2-window.innerWidth/2+'px');
  note56.style.setProperty('--y56',r.top+r.height/2-window.innerHeight/2+'px');
  go56=false;$('wait56').textContent='';note56.classList.remove('depart56');
- note56.showModal();read56.scrollTop=0;read56.focus({preventScroll:true});
+ note56.showModal();writeMagic();read56.scrollTop=0;read56.focus({preventScroll:true});
 }
 function leave56(yes){
  if(exit56)return;go56=yes;
@@ -814,6 +821,24 @@ note56.addEventListener('cancel',e=>{e.preventDefault();leave56(false)});
 note56.addEventListener('close',()=>{clearTimeout(exit56);exit56=0;note56.classList.remove('depart56');if(go56)$('final-gifts').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})});
     $('restart').addEventListener('click',()=>{next56.hidden=true;$('read-note').textContent='Tap the envelope to open ♡';seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;resetMusic();show('welcome')});
     if(!reduced){for(let i=0;i<33;i++){const flake=document.createElement('span');flake.className='flake';flake.style.cssText='left:'+(i*37%100)+'%;--s:'+(2+i%4)+'px;--o:'+(0.25+(i%5)*.1)+';--t:'+(10+i%11)+'s;--d:'+(-i%13)+'s;--drift:'+(-50+i*19%110)+'px';$('snow').append(flake)}}
+
+    // Additional Christmas experiences; original photos and gift logic stay intact.
+    let glassDistance=0,glassLast=null,glassShown=false;
+    const glass=$('secretGlass'),glassHint=$('secretHint'),globeTouch=$('shake59');
+    function revealGlass(){if(glassShown)return;glassShown=true;glass.classList.add('shown');glassHint.hidden=true;magicUnlock();magicDuck(.35,.4,.08,.8);[784,988,1175].forEach((f,i)=>magicTone(f,f,.45,.045,i*.1))}
+    globeTouch.addEventListener('pointerdown',e=>{glassLast=[e.clientX,e.clientY];glassDistance=0});
+    globeTouch.addEventListener('pointermove',e=>{if(!glassLast)return;glassDistance+=Math.hypot(e.clientX-glassLast[0],e.clientY-glassLast[1]);glassLast=[e.clientX,e.clientY];if(glassDistance>85)revealGlass()});
+    for(const type of ['pointerup','pointercancel','pointerleave'])globeTouch.addEventListener(type,()=>glassLast=null);
+    glassHint.addEventListener('click',revealGlass);
+    globeTouch.style.touchAction='none';
+    function heartMagic(){magicUnlock();magicDuck(.24,.55,.06,.8);[.06,.27].forEach(d=>{magicTone(88,43,.15,.16,d);magicTone(125,65,.1,.055,d+.025)})}
+    function writeMagic(){const p=$('paper56');[...p.querySelectorAll(':scope > h2,:scope > p')].forEach((el,i)=>{el.classList.remove('writingMagic');void el.offsetWidth;el.style.setProperty('--wd',(i*.26)+'s');el.classList.add('writingMagic')});magicUnlock();magicDuck(.45,.8,.1,.7);[0,.17,.34,.51].forEach(d=>magicTone(1700,850,.12,.012,d))}
+    const world=$('worldMagic');if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){world.classList.add('go');obs.disconnect()}},{threshold:.35});obs.observe(world)}else world.classList.add('go');
+    window.addEventListener('deviceorientation',e=>{if(reduced)return;const a=$('auroraMagic');a.style.setProperty('--ax',Math.max(-35,Math.min(35,(e.gamma||0)))+'px');a.style.setProperty('--ay',Math.max(-25,Math.min(25,(e.beta||0)/2))+'px')},{passive:true});
+    $('goldKeyMagic').addEventListener('click',()=>{magicUnlock();magicPop();$('keyMessageMagic').showModal()});$('keyCloseMagic').addEventListener('click',()=>$('keyMessageMagic').close());
+    $('endingCloseMagic').addEventListener('click',()=>$('endingMagic').close());
+    $('done63').addEventListener('click',()=>{if(!quizUnlocked.has(4))return;setTimeout(()=>{if(!$('endingMagic').open){$('endingMagic').showModal();magicFinal()}},180)});
+
   </script>
 </body>
 </html>
