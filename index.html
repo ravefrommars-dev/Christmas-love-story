@@ -330,12 +330,34 @@ html:has(#note56[open]){overflow:hidden}
 #photo-shell:has(#tap60:not([hidden])) #memory-image{max-height:calc(100dvh - 257px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 @media(max-height:530px){#tap60{font-size:13px;margin-top:6px;padding:3px 10px}#photo-shell:has(#tap60:not([hidden])) #memory-image{max-height:calc(100dvh - 175px)}}
 @media(prefers-reduced-motion:no-preference){.cinema-reveal #tap60{animation:ink .5s 1.55s backwards}}
+
+#intro61{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(22px + env(safe-area-inset-top)) 5vw calc(24px + env(safe-area-inset-bottom));background:linear-gradient(#08182f30,#041c20aa),url(assets/tremblant.webp) center/cover;color:#fff3d6}
+#intro61[hidden],#welcome[hidden]{display:none!important}
+.card61{position:relative;max-width:390px;width:100%;background:linear-gradient(140deg,#163c35f5,#071f21f5);border:1px solid #eac380;border-radius:100px 100px 23px 23px;box-shadow:0 20px 70px #03121999,inset 0 0 0 6px #103131,inset 0 0 0 7px #e0bd7466;text-align:center;padding:32px clamp(24px,7vw,36px) 34px;backdrop-filter:blur(6px)}
+.star61{color:#ffdf94;font-size:32px;text-shadow:0 0 18px #ffca69}
+#name61{font:400 clamp(38px,11vw,53px)/1.2 Caveat,cursive;letter-spacing:0;color:#ffe2a9;margin:6px 0 10px;text-transform:none}
+.card61 p{font:italic 18px/1.45 Georgia;margin:0}
+.tips61{margin:22px 0;border-block:1px solid #dec18d55;padding:18px 0;display:grid;gap:14px}
+.tips61>div{display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:left;gap:10px;font:16px/1.42 Georgia}
+.tips61 span{color:#ffdb90;font-size:24px;text-align:center}
+#begin61{width:100%;min-height:54px;border-radius:35px;border:1px solid #ffe5b6;background:linear-gradient(#ffe2a6,#e6b76d);color:#432819;font:bold 17px Georgia;padding:12px;box-shadow:0 6px 16px #0003;cursor:pointer}
+#welcome:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){#welcome:not([hidden]){animation:sphere61 .8s ease-out both}@keyframes sphere61{from{opacity:.1;transform:scale(.95)}to{opacity:1;transform:none}}}
 </style>
   <script defer src="assets/journey53.js"></script>
 </head>
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
-  <section class="screen" id="welcome" aria-label="For my Shishi">
+  <section id="intro61" aria-labelledby="name61">
+<div class="card61"><div aria-hidden="true" class="star61">✦</div>
+<h1 id="name61">For my Shishi</h1>
+<p>I’ve prepared a little Christmas<br>surprise for you…</p>
+<div class="tips61">
+<div><span aria-hidden="true">❄</span><div id="snowTip61">Allow motion when asked, then shake your phone to make it snow.</div></div>
+<div><span aria-hidden="true">♫</span><div>Turn up the volume for our songs.</div></div></div>
+<button id="begin61" type="button">Let the magic begin ♡</button>
+</div></section>
+<section class="screen" hidden id="welcome" tabindex="-1" aria-label="For my Shishi">
 <div id="first-gift"><img src="assets/cover5.webp" width="941" height="1672" fetchpriority="high" alt="For my Shishi. God jul, elskling. Milo and Shishi together in a Christmas snow globe.">
 <div id="flurry" aria-hidden="true"></div><canvas id="storm59" width="680" height="622" aria-hidden="true"></canvas><button id="shake59" type="button"><span id="hint59" aria-live="polite">Tap the globe for snow ❄</span></button>
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
@@ -588,14 +610,20 @@ function sense59(){
  window.removeEventListener('devicemotion',motionSnow59);prior59=null;
  if(permission59==='allow'&&!$('welcome').hidden){window.addEventListener('devicemotion',motionSnow59);hint59.textContent='Shake or tap for snow ❄'}
 }
-$('shake59').addEventListener('click',async()=>{
- snow59();
- if(permission59!=='ask')return;
- permission59='pending';
+$('shake59').addEventListener('click',()=>snow59());
+if(permission59!=='ask')$('snowTip61').textContent=permission59==='tap'?'Tap the globe to make it snow.':'Shake your phone or tap the globe to make it snow.';
+$('begin61').addEventListener('click',async()=>{
+ if($('begin61').disabled)return;
+ $('begin61').disabled=true;
+ if(permission59==='ask'){
  try{permission59=await motion59.requestPermission()==='granted'?'allow':'tap'}catch{permission59='tap'}
- sense59()
+ }
+ $('intro61').hidden=true;
+ $('welcome').hidden=false;
+ if(motion59)sense59();
+ window.scrollTo({top:0,behavior:'instant'});
+ $('welcome').focus({preventScroll:true});
 });
-if(motion59)sense59();
     function show(id){['welcome','story'].forEach(name=>$(name).hidden=name!==id);if(motion59)sense59();window.scrollTo({top:0,behavior:'instant'});if(id==='story')activateReveal()}
     $('open-gift').addEventListener('click',()=>{$('open-gift').disabled=true;$('first-gift').classList.add('opening');setTimeout(()=>{show('story');ask(0)},reduced?0:1050)});
     let touchStartY=null;
