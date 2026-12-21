@@ -137,7 +137,43 @@
 #first-gift.opening{animation:enter5 1.05s ease-in both;transform-origin:50% 51%}
 @keyframes enter5{55%{opacity:1}100%{transform:scale(1.85);opacity:0;filter:brightness(1.55)}}
 @media(prefers-reduced-motion:reduce){#open-gift{animation:none}}
-  </style>
+body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gradient(#10233a 0 17%,#d3c6bb 31% 60%,#33160e 73%,#190f10 100%);box-shadow:0 0 90px #0008;container-type:inline-size}
+#contents,.quiz-gifts,.cabin,.bend{position:relative;width:100%;max-width:none;display:block;padding:0;margin:0;isolation:isolate}
+#contents,.quiz-gifts{aspect-ratio:550/941;background:url(assets/scenes.webp) left center/304% 100% no-repeat}
+#contents{mask-image:linear-gradient(black 93%,transparent)}
+#contents a{position:absolute;left:59%;width:41%;height:8%;border-radius:30px;top:var(--y);touch-action:manipulation}
+#contents a:active,.quiz-gift:active{background:#fff2cc38}
+#beginning{width:100%;margin:0;padding:6% 7% 9%;border:0;box-shadow:none;background:linear-gradient(#10233a,#0a192c);color:#fbeace;text-align:center;border-radius:0}
+#beginning a{color:#f3cd90}#beginning p{font-size:1rem;line-height:1.5}#beginning .journey-map{border:1px solid #c0975c}
+.story .garland{display:none}#memories{background:#0a192c;padding:5% 4% 8%}#memories h2{margin:0 0 10px;font-style:italic}#memories p{font-size:.95rem}#progress{color:#ffdc98}
+#gift-field{display:block;width:100%;padding:0;background:linear-gradient(#0a192c,#c2af99 4% 95%,#27180f);overflow:hidden}
+.bend{aspect-ratio:941/1672}.bend:before{content:'';position:absolute;inset:0;background:center/100% 100% url(assets/trail.webp);mask-image:linear-gradient(transparent,#000 6% 94%,transparent);z-index:-1}
+.bend:nth-child(even):before{transform:scaleX(-1);background-image:url(assets/trail2.webp)}
+.bend+.bend{margin-top:-9%}.bend:last-child{margin-bottom:-64%}
+#gift-field .present{position:absolute;margin:0;min-height:0;width:48%;height:27%;top:6%;left:45%;padding:0;border-radius:38%;display:block}
+#gift-field .present:nth-child(2){top:33%;left:11%;height:30%}#gift-field .present:nth-child(3){top:63%;left:43%}
+#gift-field .bend:nth-child(even) .present{left:7%}#gift-field .bend:nth-child(even) .present:nth-child(2){left:41%}
+#gift-field .package-wrap,#gift-field .tag{display:none}
+#gift-field .present:after{content:attr(data-num);display:grid;place-items:center;position:absolute;right:13%;top:24%;width:22%;aspect-ratio:.82;font:bold clamp(16px,5cqw,28px) Georgia;color:#48281c;background:linear-gradient(135deg,#fff4d6,#dfb87e);border-radius:23% 23% 8% 8%;transform:rotate(12deg);box-shadow:1px 4px 9px #230f0999;transition:transform .3s}
+#gift-field .present[data-opened=true]:after{content:'✓';background:#204538;color:#ffe09e}
+#gift-field .present:active:after{transform:scale(1.25)}#gift-field .sparkle{top:13%;right:30%;color:white;text-shadow:0 0 8px gold}
+.cabin{aspect-ratio:941/1672;background:center/cover url(assets/cabin.webp);mask-image:linear-gradient(transparent,#000 6% 95%,transparent)}
+#songs{position:absolute;inset:38% 9% auto;background:none;border:0;padding:0;width:auto;margin:0!important;box-shadow:none;color:#ffedca}
+#songs h2{font:italic 7cqw Georgia;text-shadow:0 2px 7px #000;margin-bottom:3cqw}
+.song-choices{gap:1.5cqw}.song-card{min-height:44px;padding:1.5cqw 3cqw;background:#29170fdb;border-color:#d7b277aa;color:#fff1cc}.song-card strong{font-size:clamp(15px,4cqw,21px)}.song-card small,.song-card .song-arrow{color:#e8c896}.song-card:hover,.song-card:focus-visible{background:#603621}.song-card .song-symbol{background:#89372b;width:32px;height:32px}
+.seal{position:absolute;top:71%;left:18%;width:66%;height:22%;text-align:center;padding-top:3%;font:italic 5cqw Georgia;color:#682817;text-decoration:none;transform:rotate(-5deg)}
+#love-letter{margin:0 auto;width:92%;border-radius:4px;transform-origin:top center;box-shadow:0 12px 32px #0d0809aa,inset 0 0 30px #93571f36;animation:none}
+#love-letter:not(.visible){transform:perspective(800px) rotateX(-25deg);opacity:0}
+#love-letter.visible{opacity:1;transform:none}
+#final-gifts{width:100%;padding:42px 0 0;margin:0;background:linear-gradient(transparent,#23120e 20%)}#final-gifts>p{padding-inline:7%}
+#quiz-gifts{background-position:right center;mask-image:linear-gradient(transparent,#000 4% 93%,transparent)}
+#quiz-gifts .quiz-gift{position:absolute;display:block;min-height:0;max-width:none;width:32%;height:22%;left:2%;top:51%;border:0;padding:0;background:none;transform:none;touch-action:manipulation}
+#quiz-gifts .quiz-gift:nth-child(2){left:34%}#quiz-gifts .quiz-gift:nth-child(3){left:66%}#quiz-gifts .quiz-gift:nth-child(4){left:12%;top:73%;width:37%}#quiz-gifts .quiz-gift:nth-child(5){left:51%;top:73%;width:37%}
+#quiz-gifts .quiz-gift>*{display:none}
+#quiz-gifts .quiz-gift[data-unlocked=true]:after{content:'✓';background:#18432e;color:#ffedae;position:absolute;right:4%;top:18%;width:36px;line-height:36px;border:1px solid gold;border-radius:50%;font-size:22px}
+#quiz-gifts .quiz-gift:active{box-shadow:inset 0 0 24px #ffd38088}
+.ending{background:#23120e}.music-toggle{min-width:46px;padding:10px}.music-dock:not(.is-open) #music-toggle-label{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){#contents:after,.cabin:after,#quiz-gifts:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 41%,#ffd46b42,transparent 12%),radial-gradient(circle at 28% 36%,#ffde9040,transparent 15%);animation:hearth 3s ease-in-out infinite alternate}@keyframes hearth{from{opacity:.15}to{opacity:1}}}#gift-field:before{display:none}.bend:last-child{mask-image:linear-gradient(black 56%,transparent 64%)}.cabin{background-color:#2c150e}#quiz-gifts{display:block;width:100%}#quiz-gifts .quiz-gift{margin:0}#contents a:focus-visible{outline:3px solid #ffdf88}.story{overflow:clip}#welcome{touch-action:pan-y}</style>
   <script defer src="assets/journey.js"></script>
 </head>
 <body>
@@ -147,23 +183,7 @@
 <div id="flurry" aria-hidden="true"></div>
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
   <main class="story" id="story" hidden>
-    <header class="story-header" id="contents">
-      <div class="storybook-index">
-        <div class="index-ornament" aria-hidden="true">❦</div>
-        <p class="index-dedication">For my Shishi · Christmas 2026</p>
-        <h1>Our little<br>Christmas world</h1>
-        <p class="index-greeting">God jul, elskling.</p>
-        <div class="index-rule" aria-hidden="true"><span>♡</span></div>
-        <nav class="story-menu" aria-label="Explore our Christmas story">
-          <a class="story-link featured" href="#memories"><span class="menu-icon" aria-hidden="true">✦</span><span class="menu-label"><strong>Our little gifts</strong><small id="menu-count">17 memories to discover</small></span><span class="menu-arrow" aria-hidden="true">→</span></a>
-          <a class="story-link" href="#beginning"><span class="menu-icon" aria-hidden="true">⟡</span><span class="menu-label"><strong>Where we met</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
-          <a class="story-link" href="#songs"><span class="menu-icon" aria-hidden="true">♫</span><span class="menu-label"><strong>Our songs</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
-          <a class="story-link" href="#love-letter"><span class="menu-icon" aria-hidden="true">♡</span><span class="menu-label"><strong>Love letter</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
-        </nav>
-        <p class="index-signed">With love, Milo ♡</p>
-      </div>
-      <a class="scroll-story" href="#beginning">Scroll to discover our story <span aria-hidden="true">↓</span></a>
-    </header>
+    <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#love-letter" aria-label="Love letter" style="--y:75.25%"></a></nav>
     <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>Mont Tremblant, Québec, Canada. Two ski instructors from different corners of the world, brought together by the mountains.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
       <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas>
       <span class="journey-phase" id="journey-phase">Our little world</span>
@@ -173,11 +193,11 @@
       <div class="journey-track" aria-hidden="true"><span id="journey-progress"></span></div>
     </div><a href="https://www.google.com/maps/search/?api=1&amp;query=Mont+Tremblant+Quebec+Canada" target="_blank" rel="noopener">Explore our beginning ↗</a></article>
     <div class="garland" aria-hidden="true"></div>
-    <header class="memory-heading" id="memories"><p class="eyebrow">Under our Christmas tree</p><h2>Little pieces of us</h2><p>Choose any present and see what's inside.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
+    <header class="memory-heading" id="memories"><h2>Little pieces of us</h2><p>Follow the footprints and tap each gift.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
     <div class="garland" aria-hidden="true"></div>
-    <article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><p class="song-intro">Two songs that remind me of us.</p><div class="song-choices"><button type="button" class="song-card" data-pick-song="0"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Chachachá</strong><small>Jósean Log</small></span><span class="song-arrow" aria-hidden="true">→</span></button><button type="button" class="song-card" data-pick-song="1"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Partner In Crime</strong><small>Ocean Alley</small></span><span class="song-arrow" aria-hidden="true">→</span></button></div></article>
-    <article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. After spending so much time apart, I am so happy that we get to spend this Christmas together and share the whole winter here in Andorra. Having you by my side is the best Christmas gift I could ask for.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
+    <div class="cabin"><article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><div class="song-choices"><button type="button" class="song-card" data-pick-song="0"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Chachachá</strong><small>Jósean Log</small></span><span class="song-arrow" aria-hidden="true">→</span></button><button type="button" class="song-card" data-pick-song="1"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Partner In Crime</strong><small>Ocean Alley</small></span><span class="song-arrow" aria-hidden="true">→</span></button></div></article>
+    <a class="seal" href="#love-letter">For my Shishi</a></div><article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. After spending so much time apart, I am so happy that we get to spend this Christmas together and share the whole winter here in Andorra. Having you by my side is the best Christmas gift I could ask for.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
 
     <div class="garland" aria-hidden="true"></div>
     <section class="quiz-section" id="final-gifts" aria-label="Five real Christmas gifts">
@@ -346,9 +366,13 @@
 
     if(!reduced)for(let i=0;i<45;i++){let s=document.createElement('i');s.style.cssText='left:'+((i*37)%100)+'%;width:'+(2+i%3)+'px;aspect-ratio:1;opacity:.68;animation-duration:'+(5+i%6)+'s;animation-delay:-'+(i*.71)+'s';$('flurry').append(s)}
     const grid=$('gift-field');
-    shapes.forEach(([w,h,angle],i)=>{const button=document.createElement('button');button.type='button';button.className='present';button.dataset.index=i;button.setAttribute('aria-label','Open Christmas memory '+(i+1));button.style.setProperty('--w',w+'px');button.style.setProperty('--h',h+'px');button.style.setProperty('--angle',angle+'deg');applyGiftTheme(button,i);button.innerHTML='<span class="package-wrap" aria-hidden="true">'+packageMarkup()+'</span><span class="sparkle" aria-hidden="true">✦</span><span class="tag" aria-hidden="true">Unwrap me</span>';button.addEventListener('click',()=>openMemory(i,button));grid.append(button)});
+    shapes.forEach(([w,h,angle],i)=>{const button=document.createElement('button');button.type='button';button.className='present';button.dataset.index=i;button.setAttribute('aria-label','Open Christmas memory '+(i+1));button.style.setProperty('--w',w+'px');button.style.setProperty('--h',h+'px');button.style.setProperty('--angle',angle+'deg');applyGiftTheme(button,i);button.innerHTML='<span class="package-wrap" aria-hidden="true">'+packageMarkup()+'</span><span class="sparkle" aria-hidden="true">✦</span><span class="tag" aria-hidden="true">Unwrap me</span>';button.addEventListener('click',()=>openMemory(i,button));if(i%3===0){const bend=document.createElement('div');bend.className='bend';grid.append(bend)}button.dataset.num=i+1;grid.lastElementChild.append(button)});
     function show(id){['welcome','story'].forEach(name=>$(name).hidden=name!==id);window.scrollTo({top:0,behavior:'instant'});if(id==='story')activateReveal()}
     $('open-gift').addEventListener('click',()=>{$('open-gift').disabled=true;$('first-gift').classList.add('opening');setTimeout(()=>show('story'),reduced?0:1050)});
+    let touchStartY=null;
+    $('welcome').addEventListener('touchstart',e=>{touchStartY=e.touches[0].clientY},{passive:true});
+    $('welcome').addEventListener('touchend',e=>{if(touchStartY!==null&&touchStartY-e.changedTouches[0].clientY>58)$('open-gift').click();touchStartY=null},{passive:true});
+    $('welcome').addEventListener('wheel',e=>{if(e.deltaY>15)$('open-gift').click()},{passive:true});
     document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{const id=link.getAttribute('href').slice(1);const target=$(id);if(target){event.preventDefault();target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}}));
     let observer=null;
     function activateReveal(){const elements=[...document.querySelectorAll('.present,.reveal')];document.body.classList.add('js');if(reduced||!('IntersectionObserver'in window)){elements.forEach(el=>el.classList.add('visible'));return}if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -16px 0px'});elements.forEach(el=>observer.observe(el))}
