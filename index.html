@@ -40,6 +40,34 @@
   .journey-track{position:absolute;z-index:5;bottom:7px;height:3px;left:12px;right:12px;border-radius:4px;background:#14332e75;overflow:hidden}.journey-track span{height:100%;display:block;width:0;background:linear-gradient(90deg,#d19e5b,#ffe0a1);border-radius:4px}
   @media(max-width:370px){.journey-map{min-height:235px;aspect-ratio:1.16}.journey-phase{font-size:.56rem;left:8px}.journey-replay{right:8px;min-width:65px;font-size:.65rem}.journey-heart{width:36px;height:36px}.journey-destination{padding:8px}.destination-mountains{width:35px;height:26px}}
 
+
+  /* V4.5 — Our Soundtrack: one persistent, official Spotify player. */
+  .soundtrack .song-intro{margin:0 0 18px;color:#74583f}
+  .song-choices{display:grid;gap:10px;text-align:left}
+  .song-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:65px;background:#fff2d4;color:#5a392e;border:1px solid #bd995e;border-radius:9px;box-shadow:0 3px 8px #71472313;text-align:left;touch-action:manipulation}
+  .song-card:hover,.song-card:focus-visible{background:#f9e0aa;outline-color:#805c32}
+  .song-card .song-symbol{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:#294b3a;color:#f4d99f;font-size:1.2rem}
+  .song-card .song-label{flex:1;min-width:0;display:grid;gap:4px}
+  .song-card strong{font-weight:600;font-size:1.1rem;line-height:1.1}
+  .song-card small{font: .73rem/1.2 Arial,sans-serif;color:#74583f}
+  .song-card .song-arrow{color:#8a602e;font-size:1.25rem}
+  .music-dock{position:fixed;z-index:30;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:grid;justify-items:end;gap:9px;max-width:calc(100vw - 24px);pointer-events:none}
+  .music-toggle{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;min-height:46px;background:linear-gradient(140deg,#294f3e,#102c26);border:1px solid #d4ae6f;border-radius:999px;color:#ffe9bc;box-shadow:0 6px 26px #05160d91;touch-action:manipulation;font-size:.91rem}
+  .music-toggle:hover{background:#3a6248}
+  .music-toggle .music-icon{font-size:1.16rem;line-height:1;color:#f5d28a}
+  .music-panel{width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;border:1px solid #c6a366;border-radius:17px;padding:8px;background:linear-gradient(150deg,#294639,#102d26);box-shadow:0 14px 45px #03110eaa;pointer-events:none;transform:translateY(12px) scale(.98);opacity:0;clip-path:inset(100%);transition:opacity .22s,transform .22s,clip-path .22s;transform-origin:bottom right}
+  .music-dock.is-open .music-panel{pointer-events:auto;opacity:1;transform:none;clip-path:inset(0 round 17px)}
+  .music-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 8px}
+  .music-heading strong{font-weight:400;font-size:1.2rem;color:#ffe5af}
+  .music-heading small{font:.65rem/1.1 Arial,sans-serif;color:#dfcea8}
+  .music-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 7px}
+  .music-tab{min-width:0;min-height:44px;padding:7px 6px;border:1px solid #bba17155;border-radius:8px;background:#18392e;color:#dcccae;font-size:.84rem;line-height:1.15;touch-action:manipulation;white-space:normal}
+  .music-tab[aria-pressed="true"]{background:#e9c788;color:#402b1e;border-color:#f4d99b}
+  .music-embed{height:152px;width:100%;border:0;display:block;border-radius:12px;background:#183128;color-scheme:normal}
+  .music-help{font: .7rem/1.4 Arial,sans-serif;color:#d6c4a3;padding:8px 5px 3px;text-align:center}
+  .story .ending{padding-bottom:125px}
+  @media(max-height:390px){.music-panel{max-height:calc(100dvh - 73px)}}
+
   </style>
   <script defer src="assets/journey.js"></script>
 </head>
@@ -83,9 +111,22 @@
     <header class="memory-heading" id="memories"><p class="eyebrow">Under our Christmas tree</p><h2>Little pieces of us</h2><p>Choose any present and see what's inside.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
     <div class="garland" aria-hidden="true"></div>
-    <article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><p>Our songs.</p><h3>Chachachá — Jósean Log</h3><a class="action" href="https://open.spotify.com/search/Josean%20Log%20Chachacha" target="_blank" rel="noopener">Listen on Spotify ↗</a><h3>Partner in Crime — Ocean Alley</h3><a class="action" href="https://open.spotify.com/search/Ocean%20Alley%20Partner%20in%20Crime" target="_blank" rel="noopener">Listen on Spotify ↗</a></article>
+    <article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><p class="song-intro">Two songs that remind me of us.</p><div class="song-choices"><button type="button" class="song-card" data-pick-song="0"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Chachachá</strong><small>Jósean Log</small></span><span class="song-arrow" aria-hidden="true">→</span></button><button type="button" class="song-card" data-pick-song="1"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Partner In Crime</strong><small>Ocean Alley</small></span><span class="song-arrow" aria-hidden="true">→</span></button></div></article>
     <article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. Even when we are far apart, I carry you with me. I wish I could hold you close this Christmas, but until then, this little world is yours.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
     <footer class="ending reveal"><p class="eyebrow">With all my love</p><h2>Merry Christmas, my love.</h2><p>Of all the mountains in the world, I'm so glad life brought me to yours.</p><p class="love">Jeg elsker deg ♡</p><a class="contents-return" href="#contents">Back to our little world ↑</a><button class="action" id="restart">Open your gift again</button></footer>
+
+    <aside class="music-dock" id="music-dock" aria-label="Our soundtrack">
+      <section class="music-panel" id="music-panel" inert aria-hidden="true" aria-label="Spotify music player">
+        <div class="music-heading"><strong>Our soundtrack ♡</strong><small>Spotify</small></div>
+        <div class="music-tabs" aria-label="Choose our song">
+          <button type="button" class="music-tab" data-track="0" aria-pressed="true">Chachachá</button>
+          <button type="button" class="music-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
+        </div>
+        <iframe class="music-embed" id="music-embed" title="Spotify player" src="about:blank" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <p class="music-help">Press play, then minimize to keep exploring. Playback may be a preview.</p>
+      </section>
+      <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
+    </aside>
   </main>
   <dialog class="cinema" id="cinema" aria-label="A Christmas memory">
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
@@ -99,6 +140,34 @@
     'use strict';
     const $=id=>document.getElementById(id);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const songIds=["6aommJFM8i3iT4inKuDSXh","68K1PmcGiJypX7WbH8Zg4n"];
+    const songNames=['Chachachá — Jósean Log','Partner In Crime — Ocean Alley'];
+    const musicDock=$('music-dock'),musicPanel=$('music-panel'),musicToggle=$('music-toggle'),musicEmbed=$('music-embed');
+    let musicTrack=-1;
+    function selectMusic(i){
+      if(!Number.isInteger(i)||!songIds[i])return;
+      document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.track)===i)));
+      if(musicTrack===i)return;
+      musicTrack=i;
+      musicEmbed.title='Spotify player — '+songNames[i];
+      musicEmbed.src='https://open.spotify.com/embed/track/'+songIds[i]+'?utm_source=generator&theme=0';
+    }
+    function setMusicOpen(open,returnFocus=false){
+      musicDock.classList.toggle('is-open',open);
+      musicPanel.inert=!open;
+      musicPanel.setAttribute('aria-hidden',String(!open));
+      musicToggle.setAttribute('aria-expanded',String(open));
+      $('music-toggle-label').textContent=open?'Minimize music':'Our music';
+      if(open&&musicTrack<0)selectMusic(0);
+      if(!open&&returnFocus)musicToggle.focus({preventScroll:true});
+    }
+    musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
+    document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>selectMusic(Number(b.dataset.track))));
+    document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>{selectMusic(Number(b.dataset.pickSong));setMusicOpen(true);musicToggle.focus({preventScroll:true})}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cinema').open&&musicDock.classList.contains('is-open'))setMusicOpen(false,true)});
+    function resetMusic(){setMusicOpen(false);musicTrack=-1;musicEmbed.src='about:blank';musicEmbed.title='Spotify player';document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track==='0')))}
+
     const palette=[['#a32840','#5b1727','#d66b79','#eac36d','#95611e'],['#174a53','#0a2835','#5a929c','#edc88d','#927040'],['#b97b45','#654126','#edc795','#723b38','#3d2224'],['#1e6049','#103a2e','#6d9e70','#f1ca76','#96702a'],['#c68b9a','#803f58','#f5c0cb','#fff4cc','#bc966a'],['#537397','#203757','#a0b9ce','#d9d9e7','#777c9a'],['#813847','#4e2333','#be7882','#eee1b5','#b28b55'],['#d7bb79','#876143','#f5dfb1','#a52f43','#59172c'],['#557d68','#284d42','#a5ba87','#dbc9a3','#8f7548']];
     const patterns=['repeating-linear-gradient(45deg,transparent 0 9px,#ffffff12 9px 10px,transparent 10px 20px)','radial-gradient(circle,#fff4 1px,transparent 1.8px) 0 0/13px 13px','repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 12px)','repeating-linear-gradient(-45deg,#0000 0 14px,#fff1 14px 18px,#0000 18px 30px)'];
     const shapes=[[129,105,-6],[102,142,5],[155,95,4],[119,116,-7],[96,88,8],[150,133,-3],[133,94,-6],[112,151,4],[153,116,5],[105,92,-8],[140,139,-4],[117,86,7],[99,121,-5],[154,95,6],[141,113,-5],[100,136,5],[148,138,0]];
@@ -122,7 +191,7 @@
     function openMemory(i,button){if(dialog.open)return;active=i;opener=button;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.remove('cinema-unbox','cinema-reveal');frame.classList.remove('failed');memoryImage.removeAttribute('src');memoryImage.alt='Our memory '+(i+1)+' of '+total;$('memory-caption').textContent=captions[i]+' ♡';const pack=$('cinema-package');pack.innerHTML=packageMarkup();applyGiftTheme(pack,i);document.body.classList.add('modal-open');dialog.showModal();$('close-cinema').focus({preventScroll:true});let timeReady=false,imageReady=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;stage.classList.add('cinema-reveal');seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{if(dialog.open&&active===i)stage.classList.add('cinema-unbox')},reduced?0:100);timer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:1120)}
     function closeMemory(){if(dialog.open)dialog.close()}
     $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null});
-    $('restart').addEventListener('click',()=>{seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;show('welcome')});
+    $('restart').addEventListener('click',()=>{seen.clear();grid.querySelectorAll('.present').forEach((el,i)=>{el.dataset.opened='false';el.querySelector('.tag').textContent='Unwrap me';el.setAttribute('aria-label','Open Christmas memory '+(i+1));el.classList.remove('visible')});updateProgress();$('first-gift').classList.remove('opening');$('open-gift').disabled=false;resetMusic();show('welcome')});
     if(!reduced){for(let i=0;i<33;i++){const flake=document.createElement('span');flake.className='flake';flake.style.cssText='left:'+(i*37%100)+'%;--s:'+(2+i%4)+'px;--o:'+(0.25+(i%5)*.1)+';--t:'+(10+i%11)+'s;--d:'+(-i%13)+'s;--drift:'+(-50+i*19%110)+'px';$('snow').append(flake)}}
   </script>
 </body>
