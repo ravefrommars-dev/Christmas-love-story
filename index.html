@@ -254,6 +254,21 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 #journey-map #journey-replay{z-index:7;top:auto;bottom:10px;right:10px;background:#101d32ba;color:#ffebbb;font:italic 15px Georgia;min-height:44px}
 #memory-image{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #loveburst{position:absolute;width:42%;left:29%;pointer-events:none;opacity:0;filter:drop-shadow(0 5px 12px #52101d77)}
+#cinema,#cinema::backdrop{background:transparent}
+#cinema-stage{background:transparent}
+#cinema-stage:before{display:block;content:"";position:absolute;inset:0;background:linear-gradient(#130a0355,#130a0322),url(assets/album.webp) center/cover;opacity:0;animation:none;transition:opacity .65s}
+#cinema-stage.entering:before{opacity:1}
+#cinema-stage .upper{clip-path:var(--lid)}
+#cinema-stage .lower{clip-path:var(--body)}
+#cinema-stage.entering .trail-shot{transition:transform .8s cubic-bezier(.19,.68,.24,1)}
+#cinema-stage.cinema-unbox .upper{translate:9% -25%;rotate:19deg;opacity:0;transition:translate 1.05s cubic-bezier(.17,.72,.27,1),rotate .88s,opacity .52s .33s}
+#cinema-stage.cinema-unbox .lower{translate:0 19%;opacity:0;transition:translate 1.2s .34s,opacity .6s .68s}
+#cinema-stage.cinema-unbox:after{top:17%;bottom:0}
+#cinema-stage.cinema-reveal #photo-shell{animation:rise54 1.36s cubic-bezier(.25,.72,.2,1) both;transition:none}
+@keyframes rise54{0%{opacity:0;transform:translateY(10%) scale(.14) rotate(-9deg);clip-path:inset(0 0 50%)}38%{opacity:1;transform:translateY(-12%) scale(.51) rotate(5deg);clip-path:inset(0)}100%{transform:none;opacity:1;clip-path:inset(0)}}
+#cinema-stage.cinema-reveal #memory-caption{animation-delay:1.04s}
+#cinema-stage.leaving #photo-shell{animation:none;transform:scale(.78) translateY(8%);opacity:0;transition:.28s}
+@media(prefers-reduced-motion:reduce){#cinema-stage.cinema-reveal #photo-shell{animation:none}#cinema-stage:before{transition:none}}
 </style>
   <script defer src="assets/journey53.js"></script>
 </head>
@@ -302,7 +317,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
           <button type="button" class="music-tab" hidden id="second-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
         </div>
         <div class="music-embed" id="slot0"><div id="player0"></div></div><div class="music-embed" id="slot1" hidden><div id="player1"></div></div>
-        <p class="music-help">Press play, then minimize to keep exploring. Playback may be a preview.</p>
+        <p class="music-help">Tap play if needed. You can keep exploring while the music plays. Spotify may play a preview.</p>
       </section>
       <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
     </aside>
@@ -354,13 +369,20 @@ function ask(i){
  $('question').textContent=i?'Want to hear the song that feels like us today?':'Want to hear a song that takes me back to the very beginning of us?';
  invite.showModal();
 }
+const fullSongs=[null,null]; // Set each entry to the corresponding authorized full audio URL.
+fullSongs.forEach((src,i)=>{
+ if(!src)return;
+ const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.src=src;audio.style.width='100%';
+ $('slot'+i).replaceChildren(audio);
+ players[i]={pause:()=>audio.pause(),seek:s=>{audio.currentTime=s},play:()=>audio.play().then(()=>{if(musicTrack===i){pending=-1;clearTimeout(fallbackTimer)}else audio.pause()}).catch(()=>{if(musicTrack===i)setMusicOpen(true)})};ready[i]=true;
+});
 function startSong(i){
  if(pending!==i||!ready[i])return;
- try{players[i].seek(0);players[i].play()}catch{setMusicOpen(true)}
+ try{players[i].pause();players[i].seek(0);players[i].play()}catch{setMusicOpen(true)}
 }
 window.onSpotifyIframeApiReady=api=>songIds.forEach((id,i)=>{
- if(!$('player'+i))return;
- api.createController($('player'+i),{uri:'spotify:track:'+id,width:'100%',height:152},c=>{
+ if(fullSongs[i]||!$('player'+i))return;
+ api.createController($('player'+i),{uri:'spotify:track:'+id,startAt:0,width:'100%',height:152},c=>{
  players[i]=c;
  c.addListener('ready',()=>{ready[i]=true;startSong(i)});
  c.addListener('playback_update',e=>{
@@ -375,7 +397,7 @@ function requestSong(i){
  selectMusic(i);setMusicOpen(false);pending=i;clearTimeout(fallbackTimer);
  fallbackTimer=setTimeout(()=>{
  if(pending!==i)return;
- if(!players[i]&&$('player'+i))$('slot'+i).innerHTML='<iframe title="Spotify" allow="autoplay; encrypted-media" src="https://open.spotify.com/embed/track/'+songIds[i]+'"></iframe>';
+ if(!players[i])$('slot'+i).innerHTML='<iframe title="Spotify" allow="autoplay; encrypted-media" src="https://open.spotify.com/embed/track/'+songIds[i]+'"></iframe>';
  setMusicOpen(true)
  },2500);
  startSong(i);
@@ -499,13 +521,22 @@ $('later').addEventListener('click',()=>invite.close());
     const dialog=$('cinema'),stage=$('cinema-stage'),memoryImage=$('memory-image'),frame=$('photo-frame'),particleRoot=$('particles');
     for(let i=0;i<34;i++){const el=document.createElement('span');el.className='particle';const a=i*2.39996,r=100+(i%8)*24;el.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');el.style.setProperty('--y',Math.round(Math.sin(a)*r-25)+'px');el.style.setProperty('--delay',(i%5)*27+'ms');particleRoot.append(el)}
     function openMemory(i,button){if(dialog.open)return;active=i;opener=button;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.remove('cinema-unbox','cinema-reveal');frame.classList.remove('failed');memoryImage.removeAttribute('src');memoryImage.alt='Our memory '+(i+1)+' of '+total;$('memory-caption').textContent=captions[i];const pack=$('cinema-package');const rect=button.parentElement.getBoundingClientRect(),flip=Math.floor(i/3)%2?-1:1,w=rect.width,h=rect.height,x=w*[.69,.35,.67][i%3],y=h*[.19,.48,.77][i%3];
+const shapes54=[
+[[120,68],[137,60],[141,35],[162,36],[174,50],[191,30],[211,36],[201,55],[225,72],[222,86],[184,104],[121,82],[120,68],[123,117],[184,145],[222,119],[223,86]],
+[[37,187],[51,174],[50,156],[75,149],[91,163],[124,151],[143,171],[134,185],[149,198],[131,212],[80,219],[39,200],[37,187],[40,253],[85,278],[143,255],[149,198]],
+[[111,326],[129,310],[154,298],[181,288],[205,288],[202,306],[222,323],[222,338],[172,354],[112,341],[111,326],[115,383],[168,400],[221,382],[222,338]],
+[[119,69],[144,58],[142,35],[157,30],[177,46],[198,30],[212,45],[207,58],[225,70],[223,85],[165,103],[119,83],[119,69],[122,122],[165,145],[222,117],[223,85]],
+[[35,201],[45,184],[56,157],[73,151],[92,165],[110,149],[128,156],[138,181],[147,201],[145,218],[95,232],[38,217],[35,201],[38,258],[91,279],[144,260],[145,218]],
+[[111,329],[128,312],[128,299],[145,288],[166,301],[187,283],[203,296],[202,311],[223,329],[223,342],[168,355],[112,342],[111,329],[114,380],[167,400],[221,382],[223,342]]
+];const pts=shapes54[i%6],poly=list=>'polygon('+list.map(([a,b])=>a*.4+'% '+(b-3)/444*100+'%').join(',')+')';
+pack.style.setProperty('--lid',poly(pts.slice(0,12)));pack.style.setProperty('--body',poly([...pts.slice(9,12),...pts.slice(13)]));
 pack.innerHTML='<div class="trail-shot upper"></div><div class="trail-shot lower"></div>';
-stage.style.setProperty('--tilt',i%2?'1deg':'-1deg');document.body.classList.add('modal-open');dialog.showModal();$('close-cinema').focus({preventScroll:true});const vars={bw:w,bh:h,cx:x,cy:y,sx:rect.left+(flip<0?w-2*x:0),sy:rect.top,dx:stage.clientWidth/2-x,dy:stage.clientHeight/2-y};
+stage.style.setProperty('--tilt',i%2?'1deg':'-1deg');document.body.classList.add('modal-open');dialog.showModal();$('close-cinema').focus({preventScroll:true});const vars={bw:w,bh:h,cx:x,cy:y,sx:rect.left+(flip<0?w-2*x:0),sy:rect.top,dx:stage.clientWidth/2-x,dy:stage.clientHeight*.59-y};
 for(const [k,v] of Object.entries(vars))pack.style.setProperty('--'+k,v+'px');
 pack.style.setProperty('--flip',flip);pack.style.setProperty('--zoom',Math.max(1.3,Math.min(1.85,stage.clientWidth/w*1.6)));
 pack.style.setProperty('--art','url(assets/trail'+(flip<0?'2':'')+'.webp)');pack.style.setProperty('--cut',['19.5%','47.3%','77.3%'][i%3]);
 void pack.offsetWidth;stage.classList.add('entering');
-let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:280)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:740)}
+let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:240)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:850)}
     function closeMemory(){if(!dialog.open||stage.classList.contains('leaving'))return;active=null;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.add('leaving');setTimeout(()=>dialog.close(),reduced?0:280)}
     $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');stage.classList.remove('entering','leaving');$('cinema-package').replaceChildren();memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null;if(seen.size===total&&!asked)ask(1)});
     let lastTap=null,burst;
