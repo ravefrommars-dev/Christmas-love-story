@@ -343,7 +343,32 @@ html:has(#note56[open]){overflow:hidden}
 #begin61{width:100%;min-height:54px;border-radius:35px;border:1px solid #ffe5b6;background:linear-gradient(#ffe2a6,#e6b76d);color:#432819;font:bold 17px Georgia;padding:12px;box-shadow:0 6px 16px #0003;cursor:pointer}
 #welcome:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){#welcome:not([hidden]){animation:sphere61 .8s ease-out both}@keyframes sphere61{from{opacity:.1;transform:scale(.95)}to{opacity:1;transform:none}}}
-</style>
+#finale63{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;padding:0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(#03102d66,#06142733 53%,#06112ad9),url(assets/tremblant.webp) center/cover;color:#fff2cd;text-align:center;isolation:isolate}
+#finale63::backdrop{background:#02091d}
+#finale63[open]{display:grid;place-items:center;animation:dawn63 1.3s both}
+#finale63:before{content:'';position:fixed;inset:0 0 32%;z-index:-2;background:radial-gradient(ellipse at 25% 5%,transparent 22%,#2affb070 38%,transparent 53%),radial-gradient(ellipse at 80% 20%,transparent 26%,#ac83ff85 48%,transparent 61%);filter:blur(10px);animation:lights63 6s ease-in-out infinite alternate}
+#finale63:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#fffe 1px,transparent 2px),radial-gradient(circle,#fffb 1.4px,transparent 2px);background-size:49px 73px,83px 115px;animation:snow63 9s linear infinite}
+#exit63{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));border:1px solid #f9da9c88;border-radius:50%;width:44px;height:44px;color:#ffeccb;background:#081126a8;font-size:24px;z-index:9}
+#challenge63,#letter63{width:min(90vw,414px);margin:66px auto 40px}
+#finale63 [hidden]{display:none!important}
+#riddle63{padding:25px 19px;background:linear-gradient(140deg,#142e40f5,#08132aef);border:1px solid #e9c688;border-radius:46px 46px 10px 10px;box-shadow:0 14px 44px #0005,inset 0 0 0 5px #122236,inset 0 0 0 6px #ddb57455}
+#finale63 small{font:11px Georgia;letter-spacing:3px}
+#finale63 h2{font:400 clamp(31px,8.3vw,42px)/1.08 Caveat,cursive;margin:10px auto;text-wrap:balance}
+#riddle63 p{font:italic 17px/1.4 Georgia;text-wrap:balance}
+#gold63{--paper:#efb638;--shade:#9a4909;--highlight:#fff6ae;--ribbon:#b71e35;--ribbon-dark:#5b071b;--pattern:radial-gradient(#fff5c27a 1px,transparent 2px) 0 0/13px 13px;display:block;position:relative;width:min(46vw,205px,31vh);aspect-ratio:1.16;margin:clamp(70px,13vh,140px) auto 12vh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0;filter:drop-shadow(0 0 22px #ffe499ae);cursor:pointer}
+#gold63 *{pointer-events:none}
+#gold63 .gift-body,#gold63 .gift-lid{border-radius:calc(7px + 24px * var(--inflate,0))}
+#gold63 .gift-body:after{content:'✧';font:30px Georgia;color:#fff4c1;position:absolute;right:10%;bottom:19%}
+#letter63{background:radial-gradient(#fffdf1,#f8e6c6);color:#532f23;border:5px double #b68747;padding:clamp(21px,6vw,34px);box-shadow:0 20px 60px #0009;border-radius:6px;animation:unfold 1.15s both}
+#letter63 h2{color:#8a1b35}
+#letter63 p{font:clamp(22px,5.7vw,27px)/1.18 Caveat,cursive;margin:16px 0}
+#done63{background:#812138;color:#fff1cd;border:1px solid #b78943;padding:14px 26px;border-radius:30px;font:17px Georgia}
+#quiz-gifts .quiz-gift:nth-child(5)[data-sealed=true]:after{content:'✦  4 / 4';content:attr(data-lock);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #efcd8a;background:#0e1d32ec;color:#ffe1a0;font:italic 16px Georgia;border-radius:22px;padding:9px 14px}
+#quiz-gifts .quiz-gift:nth-child(5)[data-sealed=false][data-unlocked=false]{box-shadow:0 0 38px #ffdb79,inset 0 0 22px #ffce66;border-radius:31%}
+@keyframes dawn63{from{opacity:0}to{opacity:1}}
+@keyframes lights63{to{transform:scale(1.25) skewX(-14deg) translateY(6%)}}
+@keyframes snow63{to{background-position:49px 219px,-83px 460px}}
+@media(prefers-reduced-motion:reduce){#finale63,#finale63:before,#finale63:after,#letter63{animation:none!important}}</style>
   <script defer src="assets/journey53.js"></script>
 </head>
 <body>
@@ -382,7 +407,7 @@ html:has(#note56[open]){overflow:hidden}
     <section class="quiz-section" id="final-gifts" aria-label="Five real Christmas gifts">
       <p class="eyebrow">One last Christmas surprise</p>
       <h2>Five gifts, five memories.</h2>
-      <p>How well do you remember our story? Answer a question to unwrap each present. Every one is a real gift I'll give you in person. ♡</p>
+      <p>How well do you remember our story? Answer four questions, then solve one last mystery. Every one is a real gift I'll give you in person. ♡</p>
       <div class="quiz-progress">
         <div class="quiz-progress-dots" id="quiz-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         <p class="quiz-count" id="quiz-count" aria-live="polite">0 of 5 real gifts unlocked</p>
@@ -404,7 +429,16 @@ html:has(#note56[open]){overflow:hidden}
       </section>
       <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
     </aside>
-  </main>
+  </main><dialog id="finale63" aria-label="Your last Christmas surprise">
+<button id="exit63" aria-label="Close">×</button>
+<div id="challenge63"><div id="riddle63"><small>✦　 FIVE OF FIVE　 ✦</small><h2>One last mystery, Shishi…</h2><p>This gift has a secret. Find the right way to open it, or your last surprise will stay hidden. ♡</p></div>
+<button id="gold63" aria-label="The golden gift"></button></div>
+<article id="letter63" hidden><small>✦　 FOR MY SHISHI　 ✦</small><h2>Your last surprise is ready. Come get it, my love. ♡</h2>
+<p>I remember the little things you tell me.</p>
+<p>Even the things you probably think I’ve forgotten.</p>
+<p>I know how much you wanted this, and I can’t wait to see you wearing it on the mountains we love.</p>
+<p>Merry Christmas, my Shishi.<br>Jeg elsker deg. ♡</p>
+<button id="done63">Continue ♡</button></article></dialog>
 <dialog id="note56" aria-labelledby="dear56">
 <button id="fold56" aria-label="Close letter">×</button>
 <div class="mailer56" aria-hidden="true"><i></i><b>♡</b></div>
@@ -512,15 +546,62 @@ document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('cli
     const quizModal=$('quiz-modal'),quizStage=$('quiz-stage'),quizInput=$('quiz-answer'),quizForm=$('quiz-form'),quizTicket=$('quiz-ticket');
     const quizStorage='for-my-shishi-real-gifts-v1';
     let quizUnlocked=new Set(),quizActive=-1,quizOpener=null,quizTimer=0,quizCheckId=0;
-    try{const saved=JSON.parse(localStorage.getItem(quizStorage)||'[]');if(Array.isArray(saved))quizUnlocked=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<quizData.length))}catch{}
+    try{const saved=JSON.parse(localStorage.getItem(quizStorage)||'[]');if(Array.isArray(saved))quizUnlocked=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<4))}catch{}
     function normalizeAnswer(value){return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim()}
-    function quizSave(){try{localStorage.setItem(quizStorage,JSON.stringify([...quizUnlocked]))}catch{}}
-    function refreshQuiz(){const count=quizUnlocked.size;$('quiz-count').textContent=count+' of '+quizData.length+' real gifts unlocked';$('quiz-dots').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('done',i<count));$('quiz-gifts').querySelectorAll('button').forEach((b,i)=>{const isOpen=quizUnlocked.has(i);b.dataset.unlocked=String(isOpen);b.querySelector('small').textContent=isOpen?'Ready to claim ♡':'Answer to unwrap';b.setAttribute('aria-label',(isOpen?'View unlocked real gift ':'Answer question for real gift ')+(i+1))});$('quiz-celebration').hidden=count!==quizData.length}
+    if(localStorageSafe63())quizUnlocked.add(4);function localStorageSafe63(){try{return quizUnlocked.size===4&&localStorage.getItem("star63")==="yes"}catch{return false}}function quizSave(){try{if(quizUnlocked.has(4))localStorage.setItem("star63","yes");localStorage.setItem(quizStorage,JSON.stringify([...quizUnlocked]))}catch{}}
+const final63=$('finale63'),gold63=$('gold63'),ticket63=$('letter63'),challenge63=$('challenge63');
+gold63.innerHTML=packageMarkup();
+let active63=null,start63=0,frame63=0,timer63=0,show63=false;
+const ready63=()=>[0,1,2,3].every(i=>quizUnlocked.has(i));
+function open63(){
+ if(!ready63()){$('quiz-count').textContent='Open the first four gifts to discover the last surprise. ♡';$('quiz-count').scrollIntoView({block:'center'});return}
+ challenge63.hidden=quizUnlocked.has(4);ticket63.hidden=!challenge63.hidden;
+ document.body.classList.add('modal-open');final63.showModal();final63.scrollTop=0;
+}
+function stop63(){
+ if(active63===null)return;
+ active63=null;cancelAnimationFrame(frame63);gold63.style.transition='transform .36s ease-out';gold63.style.transform='none';gold63.style.setProperty('--inflate',0)
+}
+function pop63(){
+ active63=null;
+ const rect=gold63.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+ gold63.animate([{opacity:1},{opacity:0,transform:'scale(2.1)'}],{duration:reduced?0:210,fill:'forwards'});
+ if(!reduced){
+ for(let j=0;j<65;j++){
+ const p=document.createElement('i'),angle=j*2.4,d=80+Math.random()*340;
+ p.style.cssText='pointer-events:none;position:fixed;z-index:5;left:'+x+'px;top:'+y+'px;width:7px;height:13px;background:'+['#ffdf81','#fff9db','#a61936'][j%3];
+ if(!j)p.style.cssText+=';width:10px;height:10px;border-radius:50%;background:#fff5cf;box-shadow:0 0 14px 10px #ffd05f';
+ final63.append(p);
+ p.animate(j?[{transform:'scale(0)'},{opacity:1,offset:.36},{transform:'translate('+Math.cos(angle)*d+'px,'+(Math.sin(angle)*d+95)+'px) rotate('+j*32+'deg)',opacity:0}]:[{transform:'scale(1)'},{transform:'scale(35)',opacity:0}],{duration:j?950+Math.random()*650:740,easing:'ease-out'}).onfinish=()=>p.remove()
+ }}
+ quizUnlocked.add(4);quizSave();refreshQuiz();
+ timer63=setTimeout(()=>{challenge63.hidden=true;ticket63.hidden=false;final63.scrollTop=0;$('done63').focus({preventScroll:true})},reduced?0:810)
+}
+function grow63(now){
+ if(active63===null)return;
+ const t=Math.max(0,Math.min(1,(now-start63)/3200));
+ gold63.style.setProperty('--inflate',t);
+ gold63.style.transform='scale('+(1+t*(reduced?.18:.76))+') rotate('+(reduced?0:Math.sin(t*71)*t*3)+'deg)';
+ if(t>=1)pop63();else frame63=requestAnimationFrame(grow63)
+}
+function hold63(id){
+ if(active63!==null||quizUnlocked.has(4)||!final63.open)return;
+ active63=id;gold63.style.transition='none';start63=performance.now();frame63=requestAnimationFrame(grow63)
+}
+gold63.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;e.preventDefault();gold63.setPointerCapture(e.pointerId);hold63(e.pointerId)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])gold63.addEventListener(type,e=>{if(active63===e.pointerId)stop63()});
+gold63.addEventListener('contextmenu',e=>e.preventDefault());
+gold63.addEventListener('keydown',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)hold63(e.key)}});
+gold63.addEventListener('keyup',e=>{if(active63===e.key)stop63()});
+gold63.addEventListener('blur',stop63);window.addEventListener?.('blur',stop63);document.addEventListener('visibilitychange',stop63);
+$('exit63').addEventListener('click',()=>final63.close());$('done63').addEventListener('click',()=>final63.close());
+final63.addEventListener('close',()=>{stop63();clearTimeout(timer63);document.body.classList.remove('modal-open');if(quizUnlocked.has(4))$('quiz-celebration').scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})});
+    function refreshQuiz(){const count=quizUnlocked.size;$('quiz-count').textContent=count+' of '+quizData.length+' real gifts unlocked';$('quiz-dots').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('done',i<count));$('quiz-gifts').querySelectorAll('button').forEach((b,i)=>{const isOpen=quizUnlocked.has(i);if(i===4){b.dataset.sealed=String(!ready63());b.dataset.lock='✦ '+Math.min(count,4)+' / 4';b.dataset.unlocked=String(isOpen);b.setAttribute('aria-label',ready63()?'The last Christmas gift':'Open the first four gifts first');return}b.dataset.unlocked=String(isOpen);b.querySelector('small').textContent=isOpen?'Ready to claim ♡':'Answer to unwrap';b.setAttribute('aria-label',(isOpen?'View unlocked real gift ':'Answer question for real gift ')+(i+1))});$('quiz-celebration').hidden=count!==quizData.length}
     quizData.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-gift';b.dataset.quiz=i;const [w,h,a]=quizShapes[i];b.style.setProperty('--qw',w+'px');b.style.setProperty('--qh',h+'px');b.style.setProperty('--qa',a+'deg');applyGiftTheme(b,quizThemes[i]);b.innerHTML='<span class="quiz-package-wrap" aria-hidden="true">'+packageMarkup()+'</span><strong>Gift '+(i+1)+'</strong><small>Answer to unwrap</small>';b.addEventListener('click',()=>openQuiz(i,b));$('quiz-gifts').append(b)});
     for(let i=0;i<28;i++){const s=document.createElement('span');s.className='quiz-spark';const a=i*2.39996,r=75+(i%7)*20;s.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');s.style.setProperty('--y',Math.round(Math.sin(a)*r)+'px');s.style.setProperty('--delay',(i%4)*30+'ms');$('quiz-sparks').append(s)}
     refreshQuiz();
     function openQuiz(i,button){
-      if(quizModal.open||$('cinema').open)return;
+      if(quizModal.open||$('cinema').open)return;if(i===4){open63();return}
       clearTimeout(quizTimer);quizCheckId++;quizActive=i;quizOpener=button;quizStage.classList.remove('quiz-opening','quiz-revealed');
       quizInput.value='';quizInput.disabled=false;$('quiz-submit').disabled=false;$('quiz-feedback').textContent='';$('quiz-feedback').dataset.correct='false';
       $('quiz-kicker').textContent='Gift '+(i+1)+' of '+quizData.length;
@@ -557,13 +638,13 @@ document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('cli
       }
       if(quizCheckId!==checkId||!quizModal.open||quizActive!==i)return;
       if(!correct){quizInput.disabled=false;$('quiz-submit').disabled=false;$('quiz-feedback').textContent='Not quite, my love. Try again ♡';quizInput.focus();return}
-      quizUnlocked.add(i);quizSave();refreshQuiz();
+      quizUnlocked.add(i);quizSave();refreshQuiz();show63=ready63()&&!quizUnlocked.has(4);
       quizInput.value='';$('quiz-feedback').dataset.correct='true';$('quiz-feedback').textContent='That’s right, Shishi! ♡';quizStage.classList.add('quiz-opening');
       quizTimer=setTimeout(()=>showQuizTicket(i,true),reduced?0:1050);
     });
     $('quiz-close').addEventListener('click',()=>quizModal.close());$('quiz-continue').addEventListener('click',()=>quizModal.close());
     quizModal.addEventListener('click',e=>{if(e.target===quizModal){const r=quizModal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)quizModal.close()}});
-    quizModal.addEventListener('close',()=>{clearTimeout(quizTimer);quizCheckId++;document.body.classList.remove('modal-open');quizActive=-1;if(quizOpener)quizOpener.focus({preventScroll:true});quizOpener=null});
+    quizModal.addEventListener('close',()=>{clearTimeout(quizTimer);quizCheckId++;document.body.classList.remove('modal-open');quizActive=-1;if(quizOpener)quizOpener.focus({preventScroll:true});quizOpener=null;if(show63){show63=false;open63()}});
 
     if(!reduced)for(let i=0;i<45;i++){let s=document.createElement('i');s.style.cssText='left:'+((i*37)%100)+'%;width:'+(2+i%3)+'px;aspect-ratio:1;opacity:.68;animation-duration:'+(5+i%6)+'s;animation-delay:-'+(i*.71)+'s';$('flurry').append(s)}
     const grid=$('gift-field');
