@@ -68,6 +68,64 @@
   .story .ending{padding-bottom:125px}
   @media(max-height:390px){.music-panel{max-height:calc(100dvh - 73px)}}
 
+
+  /* V4.6 — Five Gifts, Five Memories. */
+  .quiz-section{position:relative;isolation:isolate;width:min(94%,860px);margin:68px auto 32px;padding:26px 12px 40px;text-align:center}
+  .quiz-section:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 58%,#b99c4a22,transparent 68%);pointer-events:none}
+  .quiz-section h2{color:#f3d89d;margin:12px 0 14px;font-style:italic}
+  .quiz-section>p:not(.eyebrow){max-width:480px;margin:0 auto 14px;color:#e9dfc6}
+  .quiz-progress{width:min(100%,330px);margin:22px auto 24px;display:grid;gap:9px}
+  .quiz-progress-dots{display:flex;justify-content:center;gap:12px}
+  .quiz-progress-dots span{display:block;width:12px;height:12px;border:1px solid #bfa36e;border-radius:50%;background:#19342a;transition:background .3s,box-shadow .3s}
+  .quiz-progress-dots span.done{background:#f6d48a;box-shadow:0 0 12px #f4cb75a0}
+  .quiz-count{font:.73rem/1.4 Arial,sans-serif;letter-spacing:.06em;color:#e5c992}
+  .quiz-gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 8px;width:min(100%,700px);margin:auto}
+  .quiz-gift{border:1px solid #c6a36945;background:radial-gradient(ellipse at 50% 70%,#c9a95b13,#132e26 70%);color:#ffecc7;border-radius:16px;min-height:176px;display:grid;justify-items:center;align-content:center;gap:8px;padding:18px 5px 13px;touch-action:manipulation;transition:transform .24s,background .24s,border-color .24s}
+  .quiz-gift:last-child{grid-column:1/-1;max-width:220px;width:100%;justify-self:center}
+  .quiz-gift:hover,.quiz-gift:focus-visible{transform:translateY(-3px);border-color:#e0bb72;background:#254637}
+  .quiz-gift .quiz-package-wrap{display:block;width:var(--qw,112px);height:var(--qh,88px);max-width:90%;margin:19px auto 4px;transform:rotate(var(--qa,0deg));transition:transform .3s}
+  .quiz-gift:active .quiz-package-wrap{transform:scale(.93) rotate(0)}
+  .quiz-gift strong{font-size:1rem;font-weight:500;line-height:1.15}
+  .quiz-gift small{font:.71rem/1.25 Arial,sans-serif;color:#cbb78f}
+  .quiz-gift[data-unlocked="true"]{border-color:#e5c785;background:radial-gradient(ellipse at 50% 54%,#a9a55936,#1b352b 80%)}
+  .quiz-gift[data-unlocked="true"] .quiz-package-wrap{filter:drop-shadow(0 0 12px #f7d17a66)}
+  .quiz-gift[data-unlocked="true"] small{color:#fee3ac}
+  .quiz-celebration{color:#f4d497!important;font-style:italic;font-size:1.19rem;margin-top:24px!important}
+  .quiz-modal{color:#fff3d6;width:min(92%,470px);max-width:none;max-height:calc(100dvh - 24px);padding:0;margin:auto;overflow:auto;border:1px solid #cbac70;border-radius:20px;background:radial-gradient(ellipse at 50% 25%,#385541,#172f27 70%);box-shadow:0 24px 90px #030e0bd4;overscroll-behavior:contain}
+  .quiz-modal::backdrop{background:#061612e6;backdrop-filter:blur(10px)}
+  .quiz-stage{position:relative;isolation:isolate;text-align:center;padding:18px 20px 24px;overflow:hidden;min-height:320px;display:grid;justify-items:center;align-content:start;gap:10px}
+  .quiz-close{justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#17332bd1;border:1px solid #d4b77e88;color:#ffebc1;font:1.55rem/1 Arial,sans-serif;position:absolute;right:10px;top:10px;z-index:8;touch-action:manipulation}
+  .quiz-kicker{font:.7rem/1.3 Arial,sans-serif;color:#e6c78c;text-transform:uppercase;letter-spacing:.13em;margin:3px 42px 0}
+  .quiz-package{position:relative;width:126px;height:101px;margin:37px 0 7px;transition:transform .7s,opacity .35s;filter:drop-shadow(0 0 12px #f4cc7630);z-index:2;pointer-events:none}
+  .quiz-stage.quiz-opening .gift-lid,.quiz-stage.quiz-revealed .gift-lid{transform:translate(-7%,-220%) rotate(-30deg);opacity:0}
+  .quiz-stage.quiz-opening .quiz-package{animation:quiz-glow .9s ease both}
+  @keyframes quiz-glow{0%{transform:scale(1)}40%{transform:scale(1.13);filter:drop-shadow(0 0 40px #ffe09a)}100%{transform:scale(.85);filter:drop-shadow(0 0 27px #f7ce80)}}
+  .quiz-stage.quiz-revealed .quiz-package{transform:scale(.78);margin:14px 0 -3px;filter:drop-shadow(0 0 25px #edc57177)}
+  .quiz-stage h2{font-size:clamp(1.55rem,5vw,2.15rem);font-weight:400;line-height:1.15;max-width:350px;margin:3px 0 6px;text-wrap:balance}
+  .quiz-form{width:100%;display:grid;gap:10px;justify-items:stretch;max-width:350px}
+  .quiz-form[hidden],.quiz-ticket[hidden],.quiz-celebration[hidden],.quiz-stage h2[hidden]{display:none!important}
+  .quiz-form label{text-align:left;color:#ddc89b;font:.76rem/1.3 Arial,sans-serif}
+  .quiz-form input{border:1px solid #c9a96c;border-radius:9px;min-height:49px;width:100%;background:#f9edd2;color:#432e24;padding:11px 13px;font:16px/1.2 Arial,sans-serif;appearance:none;outline-offset:3px}
+  .quiz-form input::placeholder{color:#8e795e}
+  .quiz-form input:focus{outline:2px solid #fae0a6}
+  .quiz-form .action{width:100%;min-height:48px;margin-top:1px;font-size:1rem}
+  .quiz-feedback{min-height:22px;color:#f6d6be;font-size:.87rem;line-height:1.4}
+  .quiz-feedback[data-correct="true"]{color:#ffe8aa}
+  .quiz-ticket{background:linear-gradient(140deg,#fff3d7,#f0d9aa);color:#533827;border:4px double #b18b50;border-radius:11px;width:min(100%,335px);padding:19px 14px 17px;box-shadow:0 12px 30px #04170f76;display:grid;gap:10px;justify-items:center;z-index:4;animation:quiz-ticket-in .68s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes quiz-ticket-in{from{opacity:0;transform:translateY(16px) scale(.91)}to{opacity:1;transform:none}}
+  .quiz-ticket .ticket-icon{color:#9b3747;font-size:1.9rem;line-height:1}
+  .quiz-ticket strong{font-size:1.22rem;line-height:1.2;font-weight:500}
+  .quiz-ticket p{font-size:1rem;line-height:1.45}
+  .quiz-ticket .ticket-dedication{font-style:italic;color:#715a3e;font-size:.94rem}
+  .quiz-ticket .action{font-size:.91rem;min-height:44px;padding:10px 18px;margin-top:4px}
+  .quiz-sparks{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .quiz-spark{position:absolute;left:50%;top:31%;width:6px;height:6px;border-radius:100%;background:#ffdeb0;box-shadow:0 0 14px #fce29b;opacity:0}
+  .quiz-opening .quiz-spark{animation:quiz-burst 1.15s var(--delay) both}
+  @keyframes quiz-burst{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.45)}}
+  @media(min-width:700px){.quiz-gifts{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.quiz-gift{min-height:186px}.quiz-gift:last-child{grid-column:auto;max-width:none}}
+  @media(max-width:360px){.quiz-stage{padding:17px 14px 20px}.quiz-gift{min-height:160px}.quiz-gift .quiz-package-wrap{scale:.92}.quiz-package{margin-top:29px}}
+  @media(max-height:510px){.quiz-stage{padding-top:14px;gap:7px}.quiz-package{width:88px;height:69px;margin:23px 0 2px}.quiz-stage h2{font-size:1.45rem}}
+
   </style>
   <script defer src="assets/journey.js"></script>
 </head>
@@ -113,6 +171,19 @@
     <div class="garland" aria-hidden="true"></div>
     <article class="chapter paper soundtrack reveal" id="songs" style="margin-top:60px"><h2>Our soundtrack</h2><p class="song-intro">Two songs that remind me of us.</p><div class="song-choices"><button type="button" class="song-card" data-pick-song="0"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Chachachá</strong><small>Jósean Log</small></span><span class="song-arrow" aria-hidden="true">→</span></button><button type="button" class="song-card" data-pick-song="1"><span class="song-symbol" aria-hidden="true">♫</span><span class="song-label"><strong>Partner In Crime</strong><small>Ocean Alley</small></span><span class="song-arrow" aria-hidden="true">→</span></button></div></article>
     <article class="chapter paper letter reveal" id="love-letter"><h2>My beautiful Shishi,</h2><p>Of all the mountains in the world, I am so glad life brought me to yours. Two ski instructors, from Chile and Norway, meeting in Mont Tremblant. I could never have imagined how much that meeting would mean to me.</p><p>Thank you for the laughter, the adventures and all the little moments that make us, us. Even when we are far apart, I carry you with me. I wish I could hold you close this Christmas, but until then, this little world is yours.</p><p>I look forward to more mountains, more silly moments, and all the ordinary days we will get to share. You are my favourite adventure and my favourite person.</p><p>Merry Christmas, my beautiful Norwegian girl. Jeg elsker deg.</p><p>Always yours,<br>Milo, your Pupu ♡</p></article>
+
+    <div class="garland" aria-hidden="true"></div>
+    <section class="quiz-section" id="final-gifts" aria-label="Five real Christmas gifts">
+      <p class="eyebrow">One last Christmas surprise</p>
+      <h2>Five gifts, five memories.</h2>
+      <p>How well do you remember our story? Answer a question to unwrap each present. Every one is a real gift I'll give you in person. ♡</p>
+      <div class="quiz-progress">
+        <div class="quiz-progress-dots" id="quiz-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="quiz-count" id="quiz-count" aria-live="polite">0 of 5 real gifts unlocked</p>
+      </div>
+      <div class="quiz-gifts" id="quiz-gifts"></div>
+      <p class="quiz-celebration" id="quiz-celebration" hidden>All five gifts are yours, my love. I can't wait to give them to you. ♡</p>
+    </section>
     <footer class="ending reveal"><p class="eyebrow">With all my love</p><h2>Merry Christmas, my love.</h2><p>Of all the mountains in the world, I'm so glad life brought me to yours.</p><p class="love">Jeg elsker deg ♡</p><a class="contents-return" href="#contents">Back to our little world ↑</a><button class="action" id="restart">Open your gift again</button></footer>
 
     <aside class="music-dock" id="music-dock" aria-label="Our soundtrack">
@@ -134,6 +205,29 @@
       <div class="cinema-package" id="cinema-package" aria-hidden="true"></div>
       <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><p class="photo-error">This memory could not load. Close and try opening the gift again.</p></div><p class="photo-caption" id="memory-caption"></p><button class="action" id="back-to-gifts">Back to our presents</button></div>
       <div id="particles" aria-hidden="true"></div>
+    </div>
+  </dialog>
+
+  <dialog class="quiz-modal" id="quiz-modal" aria-labelledby="quiz-dialog-title">
+    <div class="quiz-stage" id="quiz-stage">
+      <button class="quiz-close" id="quiz-close" type="button" aria-label="Close final gift">×</button>
+      <p class="quiz-kicker" id="quiz-kicker">Gift 1 of 5</p>
+      <div class="quiz-sparks" id="quiz-sparks" aria-hidden="true"></div>
+      <div class="quiz-package" id="quiz-package" aria-hidden="true"></div>
+      <h2 id="quiz-dialog-title" tabindex="-1"></h2>
+      <form class="quiz-form" id="quiz-form" novalidate>
+        <label for="quiz-answer">Your answer</label>
+        <input id="quiz-answer" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" spellcheck="false" maxlength="150" placeholder="Type your answer…" aria-describedby="quiz-feedback">
+        <button class="action primary" id="quiz-submit" type="submit">Unlock my gift ♡</button>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      </form>
+      <div class="quiz-ticket" id="quiz-ticket" hidden>
+        <span class="ticket-icon" aria-hidden="true">♡</span>
+        <strong>You unlocked a real Christmas gift!</strong>
+        <p id="quiz-message"></p>
+        <p class="ticket-dedication">With love, Milo.</p>
+        <button class="action" id="quiz-continue" type="button">Back to my gifts</button>
+      </div>
     </div>
   </dialog>
   <script>
@@ -165,7 +259,7 @@
     musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
     document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>selectMusic(Number(b.dataset.track))));
     document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>{selectMusic(Number(b.dataset.pickSong));setMusicOpen(true);musicToggle.focus({preventScroll:true})}));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cinema').open&&musicDock.classList.contains('is-open'))setMusicOpen(false,true)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cinema').open&&!$('quiz-modal').open&&musicDock.classList.contains('is-open'))setMusicOpen(false,true)});
     function resetMusic(){setMusicOpen(false);musicTrack=-1;musicEmbed.src='about:blank';musicEmbed.title='Spotify player';document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track==='0')))}
 
     const palette=[['#a32840','#5b1727','#d66b79','#eac36d','#95611e'],['#174a53','#0a2835','#5a929c','#edc88d','#927040'],['#b97b45','#654126','#edc795','#723b38','#3d2224'],['#1e6049','#103a2e','#6d9e70','#f1ca76','#96702a'],['#c68b9a','#803f58','#f5c0cb','#fff4cc','#bc966a'],['#537397','#203757','#a0b9ce','#d9d9e7','#777c9a'],['#813847','#4e2333','#be7882','#eee1b5','#b28b55'],['#d7bb79','#876143','#f5dfb1','#a52f43','#59172c'],['#557d68','#284d42','#a5ba87','#dbc9a3','#8f7548']];
@@ -177,6 +271,72 @@
     let active=null,opener=null,timer=0,openingTimer=0;
     function packageMarkup(){return '<span class="package"><span class="gift-body"></span><span class="gift-lid"><span class="bow"></span><span class="knot"></span><span class="tail"></span><span class="tail right"></span></span></span>'}
     function applyGiftTheme(el,i){const [paper,shade,highlight,ribbon,ribbonDark]=palette[i%palette.length];const values={'--paper':paper,'--shade':shade,'--highlight':highlight,'--ribbon':ribbon,'--ribbon-dark':ribbonDark,'--pattern':patterns[i%patterns.length]};Object.entries(values).forEach(([key,value])=>el.style.setProperty(key,value))}
+
+    // Five real gifts. Only unlocked status is saved on this device. The server checks answers without exposing the correct answers.
+    const quizData=[
+      {question:'Which ski resort brought us together for the first time?',message:'The place where our little story began.'},
+      {question:'What was the weather like when we shared our first kiss?',message:'I wish I could go back to that moment with you.'},
+      {question:'What kind of restaurant did we go to on our first date?',message:'I still love thinking about our first little date.'},
+      {question:'What do you call me with love?',message:'However you call me, I will always be yours.'},
+      {question:'Which country did we travel to for one of our most special adventures?',message:'Another beautiful adventure I will always remember.'}
+    ];
+    const quizThemes=[0,5,3,4,7],quizShapes=[[108,90,-6],[94,111,5],[125,87,3],[107,103,-4],[126,102,0]];
+    const quizModal=$('quiz-modal'),quizStage=$('quiz-stage'),quizInput=$('quiz-answer'),quizForm=$('quiz-form'),quizTicket=$('quiz-ticket');
+    const quizStorage='for-my-shishi-real-gifts-v1';
+    let quizUnlocked=new Set(),quizActive=-1,quizOpener=null,quizTimer=0,quizCheckId=0;
+    try{const saved=JSON.parse(localStorage.getItem(quizStorage)||'[]');if(Array.isArray(saved))quizUnlocked=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<quizData.length))}catch{}
+    function normalizeAnswer(value){return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim()}
+    function quizSave(){try{localStorage.setItem(quizStorage,JSON.stringify([...quizUnlocked]))}catch{}}
+    function refreshQuiz(){const count=quizUnlocked.size;$('quiz-count').textContent=count+' of '+quizData.length+' real gifts unlocked';$('quiz-dots').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('done',i<count));$('quiz-gifts').querySelectorAll('button').forEach((b,i)=>{const isOpen=quizUnlocked.has(i);b.dataset.unlocked=String(isOpen);b.querySelector('small').textContent=isOpen?'Ready to claim ♡':'Answer to unwrap';b.setAttribute('aria-label',(isOpen?'View unlocked real gift ':'Answer question for real gift ')+(i+1))});$('quiz-celebration').hidden=count!==quizData.length}
+    quizData.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-gift';b.dataset.quiz=i;const [w,h,a]=quizShapes[i];b.style.setProperty('--qw',w+'px');b.style.setProperty('--qh',h+'px');b.style.setProperty('--qa',a+'deg');applyGiftTheme(b,quizThemes[i]);b.innerHTML='<span class="quiz-package-wrap" aria-hidden="true">'+packageMarkup()+'</span><strong>Gift '+(i+1)+'</strong><small>Answer to unwrap</small>';b.addEventListener('click',()=>openQuiz(i,b));$('quiz-gifts').append(b)});
+    for(let i=0;i<28;i++){const s=document.createElement('span');s.className='quiz-spark';const a=i*2.39996,r=75+(i%7)*20;s.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');s.style.setProperty('--y',Math.round(Math.sin(a)*r)+'px');s.style.setProperty('--delay',(i%4)*30+'ms');$('quiz-sparks').append(s)}
+    refreshQuiz();
+    function openQuiz(i,button){
+      if(quizModal.open||$('cinema').open)return;
+      clearTimeout(quizTimer);quizCheckId++;quizActive=i;quizOpener=button;quizStage.classList.remove('quiz-opening','quiz-revealed');
+      quizInput.value='';quizInput.disabled=false;$('quiz-submit').disabled=false;$('quiz-feedback').textContent='';$('quiz-feedback').dataset.correct='false';
+      $('quiz-kicker').textContent='Gift '+(i+1)+' of '+quizData.length;
+      $('quiz-dialog-title').textContent=quizData[i].question;
+      $('quiz-package').innerHTML=packageMarkup();applyGiftTheme($('quiz-package'),quizThemes[i]);
+      quizForm.hidden=false;quizTicket.hidden=true;
+      document.body.classList.add('modal-open');quizModal.showModal();$('quiz-close').focus({preventScroll:true});
+      if(quizUnlocked.has(i))showQuizTicket(i,false);
+    }
+    function showQuizTicket(i,focus){
+      if(!quizModal.open||quizActive!==i)return;
+      quizStage.classList.remove('quiz-opening');quizStage.classList.add('quiz-revealed');
+      quizForm.hidden=true;quizTicket.hidden=false;
+      $('quiz-dialog-title').textContent='Gift '+(i+1)+' unlocked!';
+      $('quiz-message').textContent=quizData[i].message+" I'll give this one to you in person.";
+      if(focus)$('quiz-dialog-title').focus({preventScroll:true});
+    }
+    quizForm.addEventListener('submit',async e=>{
+      e.preventDefault();const i=quizActive;if(i<0||quizUnlocked.has(i))return;
+      const value=normalizeAnswer(quizInput.value);
+      if(!value){$('quiz-feedback').textContent='Write a little answer first, my love.';quizInput.focus();return}
+      if($('quiz-submit').disabled)return;
+      const checkId=++quizCheckId;
+      quizInput.disabled=true;$('quiz-submit').disabled=true;$('quiz-feedback').textContent='Checking your answer…';
+      let correct=false;
+      try{
+        const response=await fetch('/api/quiz-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gift:i,answer:quizInput.value}),cache:'no-store',credentials:'same-origin'});
+        if(!response.ok)throw new Error('Check unavailable');
+        const result=await response.json();
+        if(typeof result.correct!=='boolean')throw new Error('Invalid response');
+        correct=result.correct;
+      }catch{
+        if(quizCheckId===checkId&&quizModal.open&&quizActive===i){quizInput.disabled=false;$('quiz-submit').disabled=false;$('quiz-feedback').textContent='The connection slipped away. Try once more, my love. ♡';quizInput.focus()}return;
+      }
+      if(quizCheckId!==checkId||!quizModal.open||quizActive!==i)return;
+      if(!correct){quizInput.disabled=false;$('quiz-submit').disabled=false;$('quiz-feedback').textContent='Not quite, my love. Try again ♡';quizInput.focus();return}
+      quizUnlocked.add(i);quizSave();refreshQuiz();
+      quizInput.value='';$('quiz-feedback').dataset.correct='true';$('quiz-feedback').textContent='That’s right, Shishi! ♡';quizStage.classList.add('quiz-opening');
+      quizTimer=setTimeout(()=>showQuizTicket(i,true),reduced?0:1050);
+    });
+    $('quiz-close').addEventListener('click',()=>quizModal.close());$('quiz-continue').addEventListener('click',()=>quizModal.close());
+    quizModal.addEventListener('click',e=>{if(e.target===quizModal){const r=quizModal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)quizModal.close()}});
+    quizModal.addEventListener('close',()=>{clearTimeout(quizTimer);quizCheckId++;document.body.classList.remove('modal-open');quizActive=-1;if(quizOpener)quizOpener.focus({preventScroll:true});quizOpener=null});
+
     $('first-gift').innerHTML=packageMarkup();
     const grid=$('gift-field');
     shapes.forEach(([w,h,angle],i)=>{const button=document.createElement('button');button.type='button';button.className='present';button.dataset.index=i;button.setAttribute('aria-label','Open Christmas memory '+(i+1));button.style.setProperty('--w',w+'px');button.style.setProperty('--h',h+'px');button.style.setProperty('--angle',angle+'deg');applyGiftTheme(button,i);button.innerHTML='<span class="package-wrap" aria-hidden="true">'+packageMarkup()+'</span><span class="sparkle" aria-hidden="true">✦</span><span class="tag" aria-hidden="true">Unwrap me</span>';button.addEventListener('click',()=>openMemory(i,button));grid.append(button)});
