@@ -318,6 +318,9 @@ html:has(#note56[open]){overflow:hidden}
 #music-dock #slot0,#music-dock #slot0 iframe{height:200px;min-width:200px;border-radius:3px}
 #stop56{background:transparent;border:none;color:#fff1cf;font:16px Georgia;min-height:44px}
 #music-dock.has-video:not(.is-open){grid-template-columns:210px 46px;align-items:start;top:max(8px,env(safe-area-inset-top));bottom:auto}
+#stop57{background:none;color:inherit;border:none;min-height:44px}#guide58{position:absolute;bottom:6%;left:3%;width:81%;display:flex;align-items:center;justify-content:center;gap:.36em;padding:9px 1px;color:#fff2cf;font:clamp(17px,5.1cqw,30px)/1.1 Caveat,cursive;background:linear-gradient(90deg,transparent,#09182bda 9% 91%,transparent);text-shadow:0 1px 3px #000;pointer-events:none}
+#guide58 b{color:#ffdc93;font:1em Georgia}
+@media(prefers-reduced-motion:no-preference){#guide58 b{animation:nudge58 1.5s ease-in-out infinite alternate}@keyframes nudge58{to{transform:translateY(4px)}}}
 </style>
   <script defer src="assets/journey53.js"></script>
 </head>
@@ -328,7 +331,7 @@ html:has(#note56[open]){overflow:hidden}
 <div id="flurry" aria-hidden="true"></div>
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
   <main class="story" id="story" hidden>
-    <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#envelope" aria-label="Love letter" style="--y:75.25%"></a></nav>
+    <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#envelope" aria-label="Love letter" style="--y:75.25%"></a><span id="guide58">Keep scrolling for more surprises <b aria-hidden="true">↓</b></span></nav>
     <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>You came from Norway. I came from Chile. And somehow, we picked the same mountain.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
       <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas><svg id="threads" aria-hidden="true"><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Chile</text></g><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Norway</text></g></svg><div id="village"><span>Mont Tremblant<small>QUÉBEC · CANADA</small></span></div>
       <span class="journey-phase" id="journey-phase">Our little world</span>
@@ -359,14 +362,14 @@ html:has(#note56[open]){overflow:hidden}
     <footer class="ending reveal"><p class="eyebrow">With all my love</p><h2>Merry Christmas, my love.</h2><p>Of all the mountains in the world, I'm so glad life brought me to yours.</p><p class="love">Jeg elsker deg ♡</p><a class="contents-return" href="#contents">Back to our little world ↑</a><button class="action" id="restart">Open your gift again</button></footer></div>
 
     <aside class="music-dock" id="music-dock" aria-label="Our soundtrack">
-      <section class="music-panel" id="music-panel" inert aria-hidden="true" aria-label="YouTube music player">
-        <div class="music-heading"><strong>Our soundtrack ♡</strong><button id="stop56" aria-label="Stop music">Stop ×</button></div>
+      <section class="music-panel" id="music-panel" inert aria-hidden="true" aria-label="Music player">
+        <div class="music-heading"><strong>Our soundtrack ♡</strong><button id="stop57" aria-label="Stop music">Stop ×</button></div>
         <div class="music-tabs" aria-label="Choose our song">
           <button type="button" class="music-tab" data-track="0" aria-pressed="true">Chachachá</button>
           <button type="button" class="music-tab" hidden id="second-tab" data-track="1" aria-pressed="false">Partner In Crime</button>
         </div>
-        <div class="music-embed" id="slot0"></div>
-        <p class="music-help">Tap ▶ if the music doesn’t start.</p>
+        <audio id="sound57" preload="auto" controls style="width:100%"></audio>
+        <p class="music-help"></p>
       </section>
       <button type="button" class="music-toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Our music</span></button>
     </aside>
@@ -418,39 +421,41 @@ html:has(#note56[open]){overflow:hidden}
     const $=id=>document.getElementById(id);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const songIds=["sDMxQF18yvA","Yb68qZ1EDCM"];
+    const songIds=["assets/chachacha.m4a","assets/partner-in-crime.m4a"];
     const songNames=['Chachachá — Jósean Log','Partner In Crime — Ocean Alley'];
     const musicDock=$('music-dock'),musicPanel=$('music-panel'),musicToggle=$('music-toggle'),invite=$('invite');
 
 let promptTrack=0,asked=false;
 function ask(i){
  promptTrack=i;if(i)asked=true;
+ if(musicTrack<0){$('sound57').src=songIds[i];musicTrack=i}
  $('question').textContent=i?'Want to hear the song that feels like us today?':'Want to hear a song that takes me back to the very beginning of us?';
  invite.showModal();
 }
 let musicTrack=-1;
 function setMusicOpen(open){
  musicDock.classList.toggle('is-open',open);
- musicPanel.inert=false;
- musicPanel.setAttribute('aria-hidden',String(musicTrack<0&&!open));
+ musicPanel.inert=!open;
+ musicPanel.setAttribute('aria-hidden',String(!open));
  musicToggle.setAttribute('aria-expanded',String(open));
- $('music-toggle-label').textContent=open?'Smaller player':'Our music';
+ $('music-toggle-label').textContent=open?'Close':'Our music';
 }
 function requestSong(i){
  if(!songIds[i])return;
  if(i===1){asked=true;$('second-tab').hidden=false}
  document.querySelectorAll('.music-tab').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.track)===i)));
- const video=document.createElement('iframe');
- video.title=songNames[i];video.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';video.referrerPolicy='strict-origin-when-cross-origin';
- video.src='https://www.youtube.com/embed/'+songIds[i]+'?autoplay=1&start=0&playsinline=1&controls=1&rel=0';
- $('slot0').replaceChildren(video);
- musicTrack=i;musicDock.classList.add('has-video');setMusicOpen(false)
+ const audio=$('sound57');
+ if(musicTrack!==i||audio.error){audio.src=songIds[i];musicTrack=i}
+ audio.currentTime=0;
+ const msg=document.querySelector('.music-help');msg.textContent=songNames[i];
+ audio.play().catch(error=>{if(musicTrack!==i||error.name==='AbortError')return;msg.textContent=error.name==='NotAllowedError'?'Tap play to start ♡':'This song could not load. Tap its name to retry.';setMusicOpen(true)});
+ setMusicOpen(false)
 }
-function stop56(){musicTrack=-1;$('slot0').replaceChildren();musicDock.classList.remove('has-video');setMusicOpen(false)}
+function stop56(){const audio=$('sound57');audio.pause();audio.removeAttribute('src');audio.load();musicTrack=-1;setMusicOpen(false)}
 function resetMusic(){stop56();asked=false;$('second-tab').hidden=true}
 $('yes').addEventListener('click',()=>{invite.close();requestSong(promptTrack)});
 $('later').addEventListener('click',()=>invite.close());
-$('stop56').addEventListener('click',stop56);
+$('stop57').addEventListener('click',stop56);
 musicToggle.addEventListener('click',()=>setMusicOpen(!musicDock.classList.contains('is-open')));
 document.querySelectorAll('.music-tab').forEach(b=>b.addEventListener('click',()=>requestSong(Number(b.dataset.track))));
 document.querySelectorAll('[data-pick-song]').forEach(b=>b.addEventListener('click',()=>requestSong(Number(b.dataset.pickSong))));
