@@ -325,6 +325,11 @@ html:has(#note56[open]){overflow:hidden}
 #shake59{position:absolute;inset:23% 1% 11%;border:0;padding:0;background:transparent;color:#fff6d9;touch-action:manipulation;cursor:pointer}
 #shake59 span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #ebca888c;border-radius:30px;padding:4px 12px;background:#442514eb;font:italic clamp(12px,1.62vh,17px) Georgia;box-shadow:0 2px 6px #35150666}
 #shake59:focus-visible{outline:2px solid #ffe291;border-radius:40%}
+#tap60{margin:14px 0 0;text-align:center;color:#fff4d7;font:italic clamp(14px,3.8vw,18px)/1.24 Georgia;text-shadow:0 1px 4px #210d05;background:#281008bf;border-radius:18px;padding:6px 15px;pointer-events:none}
+#tap60[hidden]{display:none}
+#photo-shell:has(#tap60:not([hidden])) #memory-image{max-height:calc(100dvh - 257px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+@media(max-height:530px){#tap60{font-size:13px;margin-top:6px;padding:3px 10px}#photo-shell:has(#tap60:not([hidden])) #memory-image{max-height:calc(100dvh - 175px)}}
+@media(prefers-reduced-motion:no-preference){.cinema-reveal #tap60{animation:ink .5s 1.55s backwards}}
 </style>
   <script defer src="assets/journey53.js"></script>
 </head>
@@ -393,7 +398,7 @@ html:has(#note56[open]){overflow:hidden}
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
     <div class="cinema-stage" id="cinema-stage">
       <div class="cinema-package" id="cinema-package" aria-hidden="true"></div>
-      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><svg id="loveburst" viewBox="0 0 100 96" aria-hidden="true"><defs><linearGradient id="rouge" x2="0" y2="1"><stop stop-color="#ff6484"/><stop offset="1" stop-color="#d50b32"/></linearGradient></defs><path fill="url(#rouge)" d="M50 91C43 85 3 59 3 31C3 4 34 -4 50 17C66 -4 97 4 97 31C97 59 57 85 50 91"/></svg><p class="photo-error">This memory could not load. Close and try opening the gift again.</p><p class="photo-caption" id="memory-caption"></p></div><button class="action" id="back-to-gifts">Back to our presents</button></div>
+      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><svg id="loveburst" viewBox="0 0 100 96" aria-hidden="true"><defs><linearGradient id="rouge" x2="0" y2="1"><stop stop-color="#ff6484"/><stop offset="1" stop-color="#d50b32"/></linearGradient></defs><path fill="url(#rouge)" d="M50 91C43 85 3 59 3 31C3 4 34 -4 50 17C66 -4 97 4 97 31C97 59 57 85 50 91"/></svg><p class="photo-error">This memory could not load. Close and try opening the gift again.</p><p class="photo-caption" id="memory-caption"></p></div><p id="tap60" hidden>Double-tap the photo to like it ♡<br>Then open your next gift.</p><button class="action" id="back-to-gifts">Back to our presents</button></div>
       <div id="particles" aria-hidden="true"></div>
     </div>
   </dialog>
@@ -619,9 +624,9 @@ for(const [k,v] of Object.entries(vars))pack.style.setProperty('--'+k,v+'px');
 pack.style.setProperty('--flip',flip);pack.style.setProperty('--zoom',Math.max(1.3,Math.min(1.85,stage.clientWidth/w*1.6)));
 pack.style.setProperty('--art','url(assets/trail'+(flip<0?'2':'')+'.webp)');pack.style.setProperty('--cut',['19.5%','47.3%','77.3%'][i%3]);
 void pack.offsetWidth;stage.classList.add('entering');
-let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:240)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:850)}
+let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;$('tap60').hidden=seen.size!==0;$('tap60').style.visibility='visible';seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:240)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:850)}
     function closeMemory(){if(stage.classList.contains("returning")||!dialog.open||stage.classList.contains('leaving'))return;active=null;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.add('leaving');setTimeout(()=>dialog.close(),reduced?0:280)}
-    $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');stage.classList.remove('entering','leaving','returning');$('cinema-package').replaceChildren();memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null;if(seen.size===total&&!asked)ask(1)});
+    $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');stage.classList.remove('entering','leaving','returning');$('cinema-package').replaceChildren();$('tap60').hidden=true;memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null;if(seen.size===total&&!asked)ask(1)});
     let lastTap=null,burst;
 function returnToTrail(){
  if(!dialog.open||active===null||!opener||stage.classList.contains('returning'))return;
@@ -634,7 +639,7 @@ function returnToTrail(){
 memoryImage.addEventListener('click',e=>{
  if(burst||active===null)return;const t=performance.now();
  if(lastTap&&t-lastTap.t<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<60){
- lastTap=null;const heart=$('loveburst');heart.style.top=(memoryImage.offsetTop+memoryImage.offsetHeight/2)+'px';
+ lastTap=null;$('tap60').style.visibility='hidden';const heart=$('loveburst');heart.style.top=(memoryImage.offsetTop+memoryImage.offsetHeight/2)+'px';
  burst?.cancel();burst=heart.animate((reduced?[1,1,1,1]:[.3,1.18,1,.82]).map((s,k)=>({opacity:[0,1,1,0][k],offset:[0,.22,.68,1][k],transform:'translateY(-50%) scale('+s+')'})),{duration:980,easing:'ease-out'});burst.onfinish=returnToTrail;
  }else lastTap={t,x:e.clientX,y:e.clientY};
 });
