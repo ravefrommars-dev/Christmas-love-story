@@ -243,8 +243,19 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 @keyframes unfold{from{opacity:0;transform:perspective(900px) translateY(24vh) rotateX(46deg) rotate(-8deg) scale(.55)}65%{opacity:1;transform:perspective(900px) translateY(-1vh) rotateX(-3deg) rotate(1deg) scale(1.01)}to{transform:none}}
 @keyframes liftgift{from{transform:translateY(30px) scale(.4);opacity:0}65%{transform:translateY(-6px) rotate(-5deg) scale(1.08)}to{transform:none;opacity:1}}
 @keyframes ink{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+
+#beginning #journey-map{aspect-ratio:4/5;max-height:680px;background:linear-gradient(#07152b99,#08132ddd),url(assets/tremblant.webp) center/cover;border-radius:48% 48% 9px 9px/34% 34% 9px 9px;border:3px double #c99653;box-shadow:0 14px 32px #0006}
+#threads,#village{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0}
+#threads{filter:drop-shadow(0 0 4px #ffad44);font:21px Caveat,cursive}#threads text{paint-order:stroke;stroke:#0a1c31;stroke-width:3px}
+#village{background:url(assets/tremblant.webp) center/cover;opacity:var(--arrival,0);transform:scale(var(--near,1));z-index:5}
+#village span{display:block;text-align:center;background:linear-gradient(#091529de,transparent);padding:17% 0 20%;font:clamp(28px,8vw,46px) Caveat,cursive;color:#fff2ce;text-shadow:0 2px 5px #000}
+#village small{display:block;font:10px Georgia;letter-spacing:3px}
+#journey-map .journey-track,#journey-phase,#journey-destination{display:none}
+#journey-map #journey-replay{z-index:7;top:auto;bottom:10px;right:10px;background:#101d32ba;color:#ffebbb;font:italic 15px Georgia;min-height:44px}
+#memory-image{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#loveburst{position:absolute;width:42%;left:29%;pointer-events:none;opacity:0;filter:drop-shadow(0 5px 12px #52101d77)}
 </style>
-  <script defer src="assets/journey.js"></script>
+  <script defer src="assets/journey53.js"></script>
 </head>
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
@@ -254,14 +265,14 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
 <button id="open-gift" type="button" aria-label="Open your gift"></button></div></section>
   <main class="story" id="story" hidden>
     <nav id="contents" aria-label="Our little Christmas world"><span id="menu-count" hidden></span><a href="#beginning" aria-label="Where we met" style="--y:49.3%"></a><a href="#memories" aria-label="Our gifts" style="--y:57.949999999999996%"></a><a href="#songs" aria-label="Our songs" style="--y:66.6%"></a><a href="#love-letter" aria-label="Love letter" style="--y:75.25%"></a></nav>
-    <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>Mont Tremblant, Québec, Canada. Two ski instructors from different corners of the world, brought together by the mountains.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
-      <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas>
+    <article class="chapter paper reveal" id="beginning"><h2>Where it all began</h2><p>You came from Norway. I came from Chile. And somehow, we picked the same mountain.</p><div class="journey-map" id="journey-map" aria-label="Illustrated journey to Mont Tremblant">
+      <canvas id="journey-globe" role="img" aria-label="An illustrated spinning globe that approaches Mont Tremblant, Québec, Canada"></canvas><svg id="threads" aria-hidden="true"><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Chile</text></g><g><path pathLength="1" stroke-dasharray="1" fill="none" stroke="#ffdc92" stroke-width="2"/><circle r="4" fill="white"/><text text-anchor="middle" fill="#fff4c8">Norway</text></g></svg><div id="village"><span>Mont Tremblant<small>QUÉBEC · CANADA</small></span></div>
       <span class="journey-phase" id="journey-phase">Our little world</span>
       <button class="journey-replay" id="journey-replay" type="button" aria-label="Replay the journey to Mont Tremblant"><span aria-hidden="true">↻</span> Replay</button>
       <div class="journey-pin" id="journey-pin" aria-hidden="true"><span class="journey-heart"><i>♡</i></span></div>
       <div class="journey-destination" id="journey-destination"><span class="destination-mountains" aria-hidden="true"><i></i><b></b></span><span><strong>Mont Tremblant</strong><small>Québec, Canada</small></span></div>
       <div class="journey-track" aria-hidden="true"><span id="journey-progress"></span></div>
-    </div><a href="https://www.google.com/maps/search/?api=1&amp;query=Mont+Tremblant+Quebec+Canada" target="_blank" rel="noopener">Explore our beginning ↗</a></article>
+    </div><a href="https://www.google.com/maps/search/?api=1&amp;query=Mont+Tremblant+Quebec+Canada" target="_blank" rel="noopener">Find our mountain on the map</a></article>
     <div class="garland" aria-hidden="true"></div>
     <header class="memory-heading" id="memories"><h2>Little pieces of us</h2><p>Follow the footprints and tap each gift.</p><span class="progress-count" id="progress" aria-live="polite">0 of 17 gifts opened</span></header>
     <div class="gift-field" id="gift-field" aria-label="17 Christmas presents containing photographs"></div>
@@ -301,7 +312,7 @@ body{background:#091522}.story{max-width:650px;margin:auto;background:linear-gra
     <button class="close-cinema" id="close-cinema" aria-label="Close photo">×</button>
     <div class="cinema-stage" id="cinema-stage">
       <div class="cinema-package" id="cinema-package" aria-hidden="true"></div>
-      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><p class="photo-error">This memory could not load. Close and try opening the gift again.</p><p class="photo-caption" id="memory-caption"></p></div><button class="action" id="back-to-gifts">Back to our presents</button></div>
+      <div class="photo-shell" id="photo-shell"><div class="photo-frame" id="photo-frame"><img id="memory-image" alt=""><svg id="loveburst" viewBox="0 0 100 96" aria-hidden="true"><defs><linearGradient id="rouge" x2="0" y2="1"><stop stop-color="#ff6484"/><stop offset="1" stop-color="#d50b32"/></linearGradient></defs><path fill="url(#rouge)" d="M50 91C43 85 3 59 3 31C3 4 34 -4 50 17C66 -4 97 4 97 31C97 59 57 85 50 91"/></svg><p class="photo-error">This memory could not load. Close and try opening the gift again.</p><p class="photo-caption" id="memory-caption"></p></div><button class="action" id="back-to-gifts">Back to our presents</button></div>
       <div id="particles" aria-hidden="true"></div>
     </div>
   </dialog>
@@ -497,6 +508,15 @@ void pack.offsetWidth;stage.classList.add('entering');
 let timeReady=false,imageReady=false,started=false;function reveal(){if(active!==i||!dialog.open||!timeReady||!imageReady)return;if(started)return;started=true;stage.classList.add('cinema-unbox');timer=setTimeout(()=>{if(active!==i||!dialog.open)return;stage.classList.add('cinema-reveal');if(frame.classList.contains('failed'))return;seen.add(i);button.dataset.opened='true';button.querySelector('.tag').textContent='Open again ♡';button.setAttribute('aria-label','Reopen Christmas memory '+(i+1));updateProgress()},reduced?0:280)};memoryImage.onload=()=>{imageReady=true;reveal()};memoryImage.onerror=()=>{frame.classList.add('failed');imageReady=true;reveal()};memoryImage.src='assets/memory-'+String(i+1).padStart(2,'0')+'.webp';if(memoryImage.complete&&memoryImage.naturalWidth){imageReady=true}openingTimer=setTimeout(()=>{timeReady=true;reveal()},reduced?0:740)}
     function closeMemory(){if(!dialog.open||stage.classList.contains('leaving'))return;active=null;clearTimeout(timer);clearTimeout(openingTimer);stage.classList.add('leaving');setTimeout(()=>dialog.close(),reduced?0:280)}
     $('close-cinema').addEventListener('click',closeMemory);$('back-to-gifts').addEventListener('click',closeMemory);dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage)closeMemory()});dialog.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(openingTimer);document.body.classList.remove('modal-open');stage.classList.remove('cinema-unbox','cinema-reveal');stage.classList.remove('entering','leaving');$('cinema-package').replaceChildren();memoryImage.onload=null;memoryImage.onerror=null;active=null;if(opener)opener.focus({preventScroll:true});opener=null;if(seen.size===total&&!asked)ask(1)});
+    let lastTap=null,burst;
+memoryImage.addEventListener('click',e=>{
+ const t=performance.now();
+ if(lastTap&&t-lastTap.t<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<60){
+ lastTap=null;const heart=$('loveburst');heart.style.top=(memoryImage.offsetTop+memoryImage.offsetHeight/2)+'px';
+ burst?.cancel();burst=heart.animate((reduced?[1,1,1,1]:[.3,1.18,1,.82]).map((s,k)=>({opacity:[0,1,1,0][k],offset:[0,.22,.68,1][k],transform:'translateY(-50%) scale('+s+')'})),{duration:980,easing:'ease-out'});
+ }else lastTap={t,x:e.clientX,y:e.clientY};
+});
+dialog.addEventListener('close',()=>{lastTap=null;burst?.cancel()});
     let swipe;
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeMemory()});
 stage.addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0]:null},{passive:true});
